@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr" data-site="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DPE F ou G : louer ou rénover ? Calculateur de rentabilité des travaux 2026</title>
+<meta name="description" content="Location interdite pour les G depuis 2025, les F au 1er janvier 2028, les E en 2034. Calculez la perte de loyer, l'aide MaPrimeRénov' 2026, le reste à charge, les économies d'énergie et le délai de retour de vos travaux. Gratuit.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/fr-calc/dpe-renovation-roi.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#1c3f94">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chiffre Lab">
+<meta property="og:title" content="DPE F ou G : louer ou rénover ? Le calcul de rentabilité">
+<meta property="og:description" content="Perte de loyer, aide 2026, reste à charge, économies d'énergie et valeur récupérée : ce que les travaux rapportent vraiment.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/fr-calc/dpe-renovation-roi.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3f94'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .statut{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card-2);margin:0 0 14px}
+  .statut .st-label{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .statut .st-main{font-size:clamp(19px,2.6vw,24px);font-weight:820;letter-spacing:-.02em;margin-top:3px;line-height:1.25}
+  .statut .st-sub{font-size:13px;color:var(--sub);margin-top:5px;line-height:1.5}
+  .statut.ok{background:#eaf7f0;border-color:#c3e7d5}
+  .statut.ok .st-main{color:#0b7a4b}
+  .statut.warn{background:#fdf3e2;border-color:#f0dcb8}
+  .statut.warn .st-main{color:#a15c00}
+  .statut.err{background:#fdecee;border-color:#f6ccd3}
+  .statut.err .st-main{color:#c8102e}
+  .tline{list-style:none;margin:0;padding:0}
+  .tline li{position:relative;padding:0 0 16px 26px;border-left:2px solid var(--line);margin-left:6px}
+  .tline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .tline li:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+  .tline li.done:before{background:var(--brand)}
+  .tline li.next:before{border-color:#c8102e;background:#fdecee}
+  .tline b{display:block;font-size:13.6px}
+  .tline span{display:block;font-size:12.6px;color:var(--sub);line-height:1.5;margin-top:2px}
+  .dpe-scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 4px}
+  .dpe-scale div{border-radius:6px;padding:8px 0;text-align:center;font-size:12px;font-weight:800;color:#fff}
+  .dpe-scale div.on{outline:3px solid #101828;outline-offset:1px}
+  .dpe-scale .a{background:#2f9e44}.dpe-scale .b{background:#51b364}.dpe-scale .c{background:#a9c74a}
+  .dpe-scale .d{background:#f2c94c;color:#3d3200}.dpe-scale .e{background:#f2994a}
+  .dpe-scale .f{background:#e8613c}.dpe-scale .g{background:#c8102e}
+  .tiny{font-size:11.8px;color:var(--sub);line-height:1.5}
+  @media(max-width:700px){.dpe-scale div{font-size:10.5px;padding:6px 0}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de rentabilité d'une rénovation énergétique (DPE F et G)",
+  "url":"https://jwrkh0943-ctrl.github.io/fr-calc/dpe-renovation-roi.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Tout navigateur",
+  "browserRequirements":"JavaScript requis",
+  "inLanguage":"fr-FR",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Calcule la perte de loyer d'un logement interdit à la location, l'aide MaPrimeRénov' 2026, le reste à charge, les économies d'énergie, la valeur récupérée et le délai de retour des travaux.",
+  "featureList":["Calendrier de la location interdite : G 2025, F 2028, E 2034","Aide rénovation d'ampleur 2026 (2 ou 3 classes)","Aide par geste encore ouverte aux bailleurs","Décote de valeur des passoires thermiques","Économies d'énergie et délai de retour","Simulation du facteur 1,7 au 1er janvier 2027"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Chiffre Lab","item":"https://jwrkh0943-ctrl.github.io/fr-calc/"},
+    {"@type":"ListItem","position":2,"name":"DPE : louer ou rénover","item":"https://jwrkh0943-ctrl.github.io/fr-calc/dpe-renovation-roi.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Puis-je encore louer un logement classé G ?","acceptedAnswer":{"@type":"Answer","text":"Non, depuis le 1er janvier 2025 un logement classé G en France métropolitaine ne peut plus être proposé à la location, y compris au renouvellement ou à la reconduction tacite du bail. Les baux signés avant cette date ne sont pas concernés avant leur renouvellement. Les F suivent au 1er janvier 2028 et les E au 1er janvier 2034."}},
+    {"@type":"Question","name":"Quelle aide pour sortir d'une passoire thermique en 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Pour un logement E, F ou G, la rénovation d'ampleur d'au moins deux classes ouvre droit à MaPrimeRénov' : 80 % des travaux HT pour les revenus très modestes, 60 % modestes, 45 % intermédiaires et 10 % supérieurs, dans la limite de 30 000 € HT pour deux classes et 40 000 € HT pour trois classes ou plus, avec un écrêtement de 100 %, 90 %, 80 % ou 50 % du TTC selon la tranche."}},
+    {"@type":"Question","name":"L'isolation est-elle encore aidée par geste en 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Non. Depuis le 1er septembre 2026, le parcours par geste ne finance plus l'isolation, la ventilation, les équipements bois ou biomasse, les chauffe-eau thermodynamiques ni le solaire thermique. Restent éligibles le raccordement à un réseau de chaleur, les pompes à chaleur air/eau, géothermiques ou solarothermiques, la dépose d'une cuve à fioul et l'audit énergétique."}},
+    {"@type":"Question","name":"Un bailleur peut-il toucher MaPrimeRénov' ?","acceptedAnswer":{"@type":"Answer","text":"Oui, s'il loue le logement en résidence principale, si le logement a plus de quinze ans, s'il s'engage à le louer six ans, s'il passe par une entreprise RGE et s'il n'impute pas la prime sur le loyer. Depuis le 1er septembre 2026, l'accès par geste des logements F et G est prolongé jusqu'au 31 décembre 2027 en métropole."}},
+    {"@type":"Question","name":"Le DPE va-t-il changer au 1er janvier 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Oui : le facteur de conversion de l'électricité passe de 1,9 à 1,7. Un logement chauffé à l'électricité peut gagner une classe, parfois deux dans de rares cas, et sortir du statut de passoire. Aucun logement ne sera dégradé. Les DPE réalisés restent valables dix ans et peuvent être mis à jour gratuitement sur l'Observatoire DPE-Audit de l'Ademe."}},
+    {"@type":"Question","name":"Le calcul remplace-t-il un audit énergétique ?","acceptedAnswer":{"@type":"Answer","text":"Non. C'est une estimation financière à partir de votre classe DPE et d'un coût de travaux. Le saut de classe réel dépend des travaux, de la conception et de l'audit ; seule une étude thermique engage un résultat."}},
+    {"@type":"Question","name":"Pourquoi la décote de valeur est-elle si différente entre maison et appartement ?","acceptedAnswer":{"@type":"Answer","text":"Les notaires mesurent en 2024 une décote d'environ 25 % pour une maison G et 18 % pour une maison F face à un D de mêmes caractéristiques, contre 12 % et 8 % pour les appartements. Une maison est chauffée seule sur quatre façades ; un appartement profite de ses voisins et l'acheteur peut moins chiffrer les travaux en copropriété."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Chiffre Lab</span></a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="calculateur-auto-entrepreneur.html">Micro-entreprise</a>
+      <a href="calculateur-tjm-freelance.html">TJM</a>
+      <a href="dpe-renovation-roi.html" aria-current="page">DPE</a>
+      <a href="factur-x-checker.html">Factur-X</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/">Autres outils</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Bailleur · DPE · chiffres 2026</span>
+    <h1>Passoire thermique : <span class="hl">louer encore</span> ou payer les travaux ?</h1>
+    <p class="lede">
+      Un logement classé G ne peut plus être loué depuis le 1<sup>er</sup> janvier 2025. Les F suivent au 1<sup>er</sup> janvier 2028, les E en 2034.
+      Ce calculateur chiffre les deux côtés de la décision : ce que l'interdiction vous coûte en loyers perdus, et ce que la rénovation
+      rapporte en loyers préservés, en énergie et en valeur — moins l'aide et le reste à charge réels de 2026.
+    </p>
+    <div class="hero-meta">
+      <span>Calendrier G 2025 · F 2028 · E 2034</span>
+      <span>Aides MaPrimeRénov' 2026</span>
+      <span>100 % dans votre navigateur</span>
+    </div>
+  </section>
+
+  <div class="answer" aria-live="polite">
+    <div class="big"><small id="q-label">Appartement 55 m², classe G, loué 900 €/mois</small><span id="q-value">—</span><span style="font-size:.45em;font-weight:700" id="q-suffix"> de travaux nets d'aides</span></div>
+    <div class="txt" id="q-text">—</div>
+  </div>
+
+  <section class="section">
+    <h2>1. Votre logement peut-il encore être loué ?</h2>
+    <p class="sub">La date qui compte est celle de la signature, du renouvellement ou de la reconduction tacite du bail.</p>
+    <div class="calc-wrap" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
+      <div class="card calc-card" style="position:static">
+        <div class="field">
+          <label for="type">Type de bien</label>
+          <div class="input-row">
+            <select id="type">
+              <option value="appartement" selected>Appartement</option>
+              <option value="maison">Maison</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cls">Classe DPE actuelle</label>
+          <div class="input-row">
+            <select id="cls">
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F" selected>F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="zone">Localisation</label>
+          <div class="input-row">
+            <select id="zone">
+              <option value="metro" selected>France métropolitaine</option>
+              <option value="om">Guadeloupe, Martinique, Guyane, La Réunion, Mayotte</option>
+            </select>
+          </div>
+          <p class="field-note">Outre-mer : interdiction des G au 1<sup>er</sup> janvier 2028 et des F au 1<sup>er</sup> janvier 2031.</p>
+        </div>
+      </div>
+      <div class="card" style="position:static">
+        <div class="statut" id="statut">
+          <span class="st-label">Statut locatif</span>
+          <div class="st-main" id="st-main">—</div>
+          <div class="st-sub" id="st-sub">—</div>
+        </div>
+        <div class="dpe-scale" id="scale" aria-hidden="true">
+          <div class="a">A</div><div class="b">B</div><div class="c">C</div><div class="d">D</div><div class="e">E</div><div class="f">F</div><div class="g">G</div>
+        </div>
+        <ul class="tline" id="tline"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <h2>2. Ce que la rénovation rapporte, ce qu'elle coûte</h2>
+    <p class="sub">Modifiez une valeur : le résultat, l'aide et le délai de retour se recalculent immédiatement.</p>
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" onsubmit="return false">
+        <h3>Le bien et les loyers</h3>
+        <div class="field">
+          <label for="surface">Surface habitable</label>
+          <div class="input-row">
+            <input id="surface" type="number" min="9" max="500" step="1" value="55" inputmode="decimal">
+            <span class="unit">m²</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="loyer">Loyer mensuel hors charges</label>
+          <div class="input-row">
+            <input id="loyer" type="number" min="0" max="10000" step="25" value="900" inputmode="decimal">
+            <span class="unit">€ / mois</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="valeur">Valeur du bien aujourd'hui <span class="hint">avant travaux</span></label>
+          <div class="input-row">
+            <input id="valeur" type="number" min="0" max="5000000" step="5000" value="180000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <p class="field-note">Prix de marché d'un bien équivalent en classe D, pas le prix d'achat. C'est la référence de la décote.</p>
+        </div>
+        <div class="field">
+          <label for="charges">Charges annuelles du propriétaire</label>
+          <div class="input-row">
+            <input id="charges" type="number" min="0" max="50000" step="100" value="1800" inputmode="decimal">
+            <span class="unit">€ / an</span>
+          </div>
+          <p class="field-note">Taxe foncière, assurance propriétaire non occupant, copropriété, entretien courant.</p>
+        </div>
+
+        <h3 style="margin-top:22px">Les travaux</h3>
+        <div class="field">
+          <label for="travaux">Coût des travaux <span class="hint">TTC, entreprise RGE</span></label>
+          <div class="input-row">
+            <input id="travaux" type="number" min="0" max="300000" step="500" value="24000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="travaux" data-val="12000">12 000 €</button>
+            <button type="button" class="chip" data-set="travaux" data-val="24000">24 000 €</button>
+            <button type="button" class="chip" data-set="travaux" data-val="38000">38 000 €</button>
+            <button type="button" class="chip" data-set="travaux" data-val="55000">55 000 €</button>
+          </div>
+          <p class="field-note">TVA à 5,5 % pour les travaux d'amélioration énergétique d'un logement de plus de deux ans. Ordre de grandeur : 300 à 700 €/m² pour un saut de deux classes.</p>
+        </div>
+        <div class="field">
+          <label for="gain">Classes gagnées visées</label>
+          <div class="input-row">
+            <select id="gain">
+              <option value="1">1 classe</option>
+              <option value="2" selected>2 classes</option>
+              <option value="3">3 classes</option>
+              <option value="4">4 classes ou plus</option>
+            </select>
+          </div>
+          <p class="field-note">Pour MaPrimeRénov' rénovation d'ampleur, il faut au moins deux classes et deux gestes d'isolation.</p>
+        </div>
+        <div class="field">
+          <label for="geste">Parcours d'aide visé</label>
+          <div class="input-row">
+            <select id="geste">
+              <option value="ample" selected>Rénovation d'ampleur (2 classes ou plus)</option>
+              <option value="pac">Par geste : pompe à chaleur air/eau</option>
+              <option value="aucune">Aucune aide (je paie tout)</option>
+            </select>
+          </div>
+          <p class="field-note">Depuis le 1<sup>er</sup> septembre 2026, le parcours par geste ne finance plus l'isolation. Pour un logement F ou G en métropole, l'accès par geste est prolongé jusqu'au 31 décembre 2027.</p>
+        </div>
+        <div class="field">
+          <label for="revenus">Tranche de revenus du propriétaire</label>
+          <div class="input-row">
+            <select id="revenus">
+              <option value="bleu">Très modestes (bleu)</option>
+              <option value="jaune">Modestes (jaune)</option>
+              <option value="violet" selected>Intermédiaires (violet)</option>
+              <option value="rose">Supérieurs (rose)</option>
+            </select>
+          </div>
+          <p class="field-note">Ce sont vos revenus, pas ceux du locataire. Les ménages « supérieurs » n'ont droit ni aux forfaits par geste ni au taux de 10 % sans reste à charge élevé.</p>
+        </div>
+        <div class="field">
+          <label for="facture">Facture d'énergie actuelle</label>
+          <div class="input-row">
+            <input id="facture" type="number" min="0" max="20000" step="50" value="1856" inputmode="decimal">
+            <span class="unit">€ / an</span>
+          </div>
+          <p class="field-note" id="facture-note">Estimation à partir de la classe et de la surface. Remplacez-la par la facture réelle du locataire si vous l'avez.</p>
+        </div>
+        <div class="field">
+          <label for="horizon">Horizon de comparaison</label>
+          <div class="input-row">
+            <select id="horizon">
+              <option value="8">8 ans</option>
+              <option value="10" selected>10 ans</option>
+              <option value="15">15 ans</option>
+              <option value="20">20 ans</option>
+            </select>
+          </div>
+        </div>
+        <label class="check">
+          <input id="bailleur" type="checkbox" checked>
+          <span>Je loue en résidence principale et je m'engage sur 6 ans<small>Condition de MaPrimeRénov' pour un bailleur. Sinon, la prime n'est pas due.</small></span>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reset">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div class="rh-label">Gain net des travaux à l'horizon</div>
+            <div class="rh-value num" id="r-gainnet" aria-live="polite">—</div>
+            <div class="rh-sub" id="r-sub">—</div>
+            <span class="rh-pill" id="r-pill">—</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>Reste à charge</dt><dd id="k-reste">—</dd></li>
+              <li class="kpi"><dt>Aide estimée</dt><dd id="k-aide">—</dd></li>
+              <li class="kpi"><dt>Loyers préservés</dt><dd id="k-loyers">—</dd></li>
+              <li class="kpi"><dt>Énergie économisée</dt><dd id="k-energie">—</dd></li>
+              <li class="kpi"><dt>Valeur récupérée</dt><dd id="k-valeur">—</dd></li>
+              <li class="kpi"><dt>Délai de retour</dt><dd id="k-retour">—</dd></li>
+            </ul>
+
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Ligne</th><th scope="col" class="r">Montant</th></tr></thead>
+              <tbody>
+                <tr><td>Travaux TTC<small id="t-travaux-sub"></small></td><td class="r" id="t-travaux">—</td></tr>
+                <tr><td>MaPrimeRénov'<small id="t-aide-sub"></small></td><td class="r" id="t-aide">—</td></tr>
+                <tr><td>Reste à charge<small>financé par vous ou par un éco-PTZ</small></td><td class="r" id="t-reste">—</td></tr>
+                <tr><td>Loyers préservés<small id="t-loyers-sub"></small></td><td class="r" id="t-loyers">—</td></tr>
+                <tr><td>Économies d'énergie<small>au prix actuel, sans hausse</small></td><td class="r" id="t-energie">—</td></tr>
+                <tr><td>Valeur récupérée<small id="t-valeur-sub"></small></td><td class="r" id="t-valeur">—</td></tr>
+                <tr class="total"><td>Gain net<small id="t-gain-sub"></small></td><td class="r" id="t-gain">—</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout" id="callout">
+              <span class="ci" aria-hidden="true">💡</span>
+              <div id="callout-text">Renseignez la surface, le loyer et les travaux.</div>
+            </div>
+
+            <table class="result-tbl" style="margin-top:14px">
+              <thead><tr><th scope="col">Rendement locatif</th><th scope="col" class="r">Avant</th><th scope="col" class="r">Après</th></tr></thead>
+              <tbody>
+                <tr><td>Brut<small>loyers annuels ÷ valeur</small></td><td class="r" id="y-brut-av">—</td><td class="r" id="y-brut-ap">—</td></tr>
+                <tr><td>Net de charges<small>(loyers − charges) ÷ valeur</small></td><td class="r" id="y-net-av">—</td><td class="r" id="y-net-ap">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-foot">
+            <span>Estimation, pas une offre de financement.</span>
+            <span id="foot-aide">Aides au 1<sup>er</sup> septembre 2026.</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;padding:18px 20px">
+          <h3 style="font-size:16.5px;margin-bottom:4px">Et si je ne fais rien ?</h3>
+          <p style="font-size:13.5px;color:var(--sub);margin-bottom:10px">La location interdite ne se limite pas au loyer perdu : le loyer est aussi gelé pour les F et G, et la valeur se décote face à un bien comparable en D.</p>
+          <ul class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <li class="kpi"><dt>Loyers perdus sur l'horizon</dt><dd id="k-perdus" class="neg">—</dd></li>
+            <li class="kpi"><dt>Manque à gagner du gel</dt><dd id="k-gel" class="neg">—</dd></li>
+            <li class="kpi"><dt>Décote de valeur</dt><dd id="k-decote" class="neg">—</dd></li>
+            <li class="kpi"><dt>Coût total de l'inaction</dt><dd id="k-inaction" class="neg">—</dd></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Le calendrier, et ses exceptions</h2>
+    <div class="calc-wrap" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <article class="card" style="position:static">
+        <h3 style="font-size:17px;margin-bottom:8px">Les trois échéances</h3>
+        <ul class="tline">
+          <li class="done"><b>1<sup>er</sup> janvier 2025 — classe G</b><span>Un logement G n'est plus « décent » : location interdite pour tout nouveau bail, renouvellement ou reconduction tacite en métropole.</span></li>
+          <li class="next"><b>1<sup>er</sup> janvier 2028 — classe F</b><span>Même règle pour les F. Un bail signé avant 2028 tient jusqu'à son renouvellement, généralement tous les trois ans.</span></li>
+          <li><b>1<sup>er</sup> janvier 2034 — classe E</b><span>Les E basculent à leur tour. Un logement D reste louable sans limite de calendrier.</span></li>
+        </ul>
+        <p class="field-note">Source : loi Climat et Résilience du 22 août 2021, article 160 ; article 6 de la loi du 6 juillet 1989 ; décret « décence » du 30 janvier 2002.</p>
+      </article>
+      <article class="card" style="position:static">
+        <h3 style="font-size:17px;margin-bottom:8px">Ce qui peut décaler la date</h3>
+        <ul style="font-size:13.6px;color:var(--ink-2);padding-left:18px;line-height:1.6">
+          <li style="margin-bottom:8px"><b>Le gel des loyers</b> s'applique déjà aux F et G depuis le 24 août 2022 : pas de hausse entre deux locataires, ni au renouvellement, ni par indexation annuelle.</li>
+          <li style="margin-bottom:8px"><b>Le projet de loi « relogement »</b> prévoit, dans son article 6, de remettre sur le marché des F et G vacants pour raisons énergétiques si le propriétaire signe un contrat de travaux : l'indécence serait suspendue pendant les travaux, trois ans pour une maison, cinq ans pour une copropriété.</li>
+          <li style="margin-bottom:8px"><b>Le DPE au 1<sup>er</sup> janvier 2027</b> : le facteur de conversion de l'électricité passe de 1,9 à 1,7. Un logement tout électrique peut gagner une classe, rarement deux, et sortir de la catégorie passoire sans travaux.</li>
+          <li><b>Outre-mer</b> : G au 1<sup>er</sup> janvier 2028 et F au 1<sup>er</sup> janvier 2031 en Guadeloupe, Martinique, Guyane, La Réunion et Mayotte.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. Les aides 2026, sans arrondi marketing</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tbl-wrap" style="border:0;border-radius:0">
+        <table class="srctbl">
+          <thead><tr><th>Rénovation d'ampleur (E, F, G)</th><th>Très modestes</th><th>Modestes</th><th>Intermédiaires</th><th>Supérieurs</th></tr></thead>
+          <tbody>
+            <tr><td>Saut de 2 classes — plafond 30 000 € HT</td><td>80 %</td><td>60 %</td><td>45 %</td><td>10 %</td></tr>
+            <tr><td>Saut de 3 classes ou plus — plafond 40 000 € HT</td><td>80 %</td><td>60 %</td><td>45 %</td><td>10 %</td></tr>
+            <tr><td>Écrêtement, toutes aides confondues</td><td>100 % TTC</td><td>90 % TTC</td><td>80 % TTC</td><td>50 % TTC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:16px 20px">
+        <p class="tiny" style="margin-bottom:10px">Barème applicable aux demandes déposées depuis le 1<sup>er</sup> septembre 2026 (décret n° 2026-822 du 25 août 2026). Les CEE sont intégrés à MaPrimeRénov' et ne s'y ajoutent pas. Mon Accompagnateur Rénov' est obligatoire pour la rénovation d'ampleur et pris en charge à 100 %, 80 %, 40 % ou 20 % selon la tranche, dans la limite de 2 000 €.</p>
+        <div class="tbl-wrap" style="margin-top:0">
+          <table class="srctbl">
+            <thead><tr><th>Par geste encore ouvert (septembre 2026)</th><th>Très modestes</th><th>Modestes</th><th>Intermédiaires</th><th>Supérieurs</th></tr></thead>
+            <tbody>
+              <tr><td>Pompe à chaleur air/eau</td><td>5 000 €</td><td>4 000 €</td><td>3 000 €</td><td>—</td></tr>
+              <tr><td>Pompe à chaleur géothermique ou solarothermique</td><td>11 000 €</td><td>9 000 €</td><td>6 000 €</td><td>—</td></tr>
+              <tr><td>Raccordement à un réseau de chaleur ou de froid</td><td>1 200 €</td><td>800 €</td><td>400 €</td><td>—</td></tr>
+              <tr><td>Dépose d'une cuve à fioul</td><td>1 200 €</td><td>800 €</td><td>400 €</td><td>—</td></tr>
+              <tr><td>Audit énergétique (hors obligation réglementaire)</td><td>500 €</td><td>400 €</td><td>300 €</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:10px">L'isolation, la ventilation, le bois et le solaire thermique ne sont plus financés par geste depuis le 1<sup>er</sup> septembre 2026. L'éco-PTZ reste disponible pour les financer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5. Le DPE change au 1<sup>er</sup> janvier 2027</h2>
+    <p class="sub">Le facteur de conversion de l'électricité passe de 1,9 à 1,7. Pour un logement chauffé à l'électricité, voici l'effet possible sur la classe.</p>
+    <div class="calc-wrap" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
+      <div class="card" style="position:static">
+        <div class="field">
+          <label for="dpe2">Classe actuelle</label>
+          <div class="input-row">
+            <select id="dpe2">
+              <option value="E">E</option>
+              <option value="F" selected>F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="position">Position dans la classe</label>
+          <div class="input-row">
+            <select id="position">
+              <option value="bas">Bas de la classe (proche de la classe supérieure)</option>
+              <option value="milieu" selected>Milieu de la classe</option>
+              <option value="haut">Haut de la classe (proche de la classe inférieure)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="chauffage">Énergie principale de chauffage</label>
+          <div class="input-row">
+            <select id="chauffage">
+              <option value="elec" selected>Électricité (radiateurs, PAC)</option>
+              <option value="autre">Gaz, fioul, bois, réseau</option>
+            </select>
+          </div>
+          <p class="field-note">Le facteur ne change que la part électrique. Un logement au gaz ne bouge pas.</p>
+        </div>
+      </div>
+      <div class="card" style="position:static">
+        <div class="statut ok" id="dpe2-statut">
+          <span class="st-label">Classe possible au 1<sup>er</sup> janvier 2027</span>
+          <div class="st-main" id="dpe2-main">—</div>
+          <div class="st-sub" id="dpe2-sub">—</div>
+        </div>
+        <p class="tiny">Hypothèse : consommation au milieu de la classe et logement tout électrique. L'amélioration n'est pas systématique, aucun logement n'est dégradé, et un DPE déjà réalisé reste valable dix ans. Si le nouveau calcul améliore la classe, la mise à jour est gratuite, sans nouvelle visite, sur l'Observatoire DPE-Audit de l'Ademe (arrêté du 19 août 2026).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details open>
+        <summary>Puis-je encore louer un logement classé G ?</summary>
+        <p>Non, depuis le 1<sup>er</sup> janvier 2025 en France métropolitaine, y compris au renouvellement ou à la reconduction tacite. Un bail signé avant cette date tient jusqu'à son renouvellement. Les F suivent au 1<sup>er</sup> janvier 2028, les E en 2034.</p>
+      </details>
+      <details>
+        <summary>Quelle aide pour sortir d'une passoire thermique ?</summary>
+        <p>La rénovation d'ampleur d'au moins deux classes, pour un logement E, F ou G : 80 %, 60 %, 45 % ou 10 % des travaux HT selon vos revenus, dans la limite de 30 000 € HT (deux classes) ou 40 000 € HT (trois classes et plus). L'écrêtement plafonne le total des aides à 100 %, 90 %, 80 % ou 50 % du TTC.</p>
+      </details>
+      <details>
+        <summary>L'isolation est-elle encore aidée par geste ?</summary>
+        <p>Non depuis le 1<sup>er</sup> septembre 2026. Restent le raccordement à un réseau de chaleur, les pompes à chaleur air/eau, géothermiques ou solarothermiques, la dépose d'une cuve à fioul et l'audit énergétique. L'éco-PTZ finance encore l'isolation.</p>
+      </details>
+      <details>
+        <summary>Un bailleur peut-il toucher MaPrimeRénov' ?</summary>
+        <p>Oui : location en résidence principale, logement de plus de quinze ans, engagement de louer six ans, entreprise RGE, et pas d'imputation de la prime sur le loyer. Pour les logements F et G, l'accès par geste est prolongé jusqu'au 31 décembre 2027.</p>
+      </details>
+      <details>
+        <summary>Le DPE change-t-il au 1<sup>er</sup> janvier 2027 ?</summary>
+        <p>Oui : le facteur de conversion de l'électricité passe de 1,9 à 1,7. Un logement électrique peut gagner une classe, parfois deux, et sortir de la catégorie passoire. Aucun logement n'est dégradé, et un DPE existant reste valable dix ans.</p>
+      </details>
+      <details>
+        <summary>Pourquoi la décote est-elle plus forte sur une maison ?</summary>
+        <p>Les notaires mesurent environ 25 % de décote pour une maison G et 18 % pour une F face à un D de mêmes caractéristiques, contre 12 % et 8 % pour les appartements. Une maison chauffée seule sur quatre façades coûte plus cher à l'acheteur, qui peut aussi chiffrer les travaux plus facilement qu'en copropriété.</p>
+      </details>
+      <details>
+        <summary>Ce calculateur remplace-t-il un audit énergétique ?</summary>
+        <p>Non. C'est une estimation financière à partir de votre classe DPE et d'un budget de travaux. Le saut de classe réel dépend des travaux et de la conception ; seul un audit engage un résultat.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:16.5px;margin-bottom:8px">Sources et date de vérification</h3>
+      <p class="tiny" style="margin-bottom:8px">Toutes les références ont été consultées le 3 décembre 2026.</p>
+      <ul class="tiny" style="padding-left:18px;line-height:1.7">
+        <li>Loi n° 2021-1104 du 22 août 2021 (Climat et Résilience), article 160 ; article 6 de la loi n° 89-462 du 6 juillet 1989 ; décret n° 2002-120 du 30 janvier 2002 — calendrier de décence énergétique (G 2025, F 2028, E 2034).</li>
+        <li>Ministère de la Transition écologique, page « Décence énergétique et gel des loyers », mise à jour du 19 décembre 2025 ; service-public.fr, fiche DPE vérifiée au 1<sup>er</sup> janvier 2026.</li>
+        <li>Décret n° 2026-822 du 25 août 2026 et arrêtés du 25 août 2026 (JO du 27 août 2026) — MaPrimeRénov' applicable aux demandes déposées depuis le 1<sup>er</sup> septembre 2026 ; guide Anah des aides, février 2026.</li>
+        <li>Arrêté du 19 août 2026 modifiant le facteur de conversion de l'énergie finale en énergie primaire de l'électricité (1,9 → 1,7 au 1<sup>er</sup> janvier 2027) ; service-public.fr, actualité du 1<sup>er</sup> septembre 2026.</li>
+        <li>Notaires de France, étude « valeur verte » de décembre 2025 sur les ventes 2024 — décote d'une passoire face à un logement D : maison F −18 %, maison G −25 %, appartement F −8 %, appartement G −12 %.</li>
+        <li>Arrêté du 31 mars 2021, annexe 5 — seuils des classes : A &lt; 70, B 70-110, C 110-180, D 180-250, E 250-330, F 330-420, G ≥ 420 kWh d'énergie primaire par m² et par an.</li>
+      </ul>
+      <p class="legal">Ce calculateur est une estimation patrimoniale et financière. Il ne remplace ni un audit énergétique, ni le barème officiel de l'Anah, ni un conseil fiscal. Les montants d'aides dépendent du dossier réel et de la date de dépôt.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculateurs</h4>
+        <ul>
+          <li><a href="calculateur-auto-entrepreneur.html">Cotisations et revenu net</a></li>
+          <li><a href="calculateur-tjm-freelance.html">TJM freelance</a></li>
+          <li><a href="dpe-renovation-roi.html">DPE : louer ou rénover</a></li>
+          <li><a href="factur-x-checker.html">Vérificateur Factur-X</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Autres outils gratuits</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/pt-calc/">Portugal · IRS Jovem 2026</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/it-calc/">Italia · Forfettario 2027</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/nl-calc/">Nederland · Wet DBA 2027</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/">Deutschland · Kleinunternehmer</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/">España · autónomos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portail</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Toutes les outils</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B calculators</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">EU CBAM · EUDR</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Chiffre Lab · calculateurs gratuits, sans inscription, calculés dans votre navigateur.</p>
+    <p class="legal">Estimations indicatives. Aucune donnée n'est envoyée à un serveur.</p>
+  </div>
+</footer>
+
+<script id="engine">
+/*FR-ENGINE-START*/
+var DPE = (function () {
+  'use strict';
+
+  var CEP_MID = { A: 50, B: 90, C: 145, D: 215, E: 290, F: 375, G: 480 };
+  var ORDER = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  var PRICE_EP = 0.11;              /* €/kWh d'énergie primaire, ordre de grandeur 2026 */
+  var DECOTE = {                    /* décote face à un D, notaires 2024 */
+    maison: { F: 0.18, G: 0.25, E: 0.07, D: 0 },
+    appartement: { F: 0.08, G: 0.12, E: 0.03, D: 0 }
+  };
+  var AMPLE = {                     /* taux MaPrimeRénov' rénovation d'ampleur */
+    bleu: 0.80, jaune: 0.60, violet: 0.45, rose: 0.10
+  };
+  var ECRET = { bleu: 1.00, jaune: 0.90, violet: 0.80, rose: 0.50 };
+  var GESTE = {                     /* par geste : PAC air/eau */
+    bleu: 5000, jaune: 4000, violet: 3000, rose: 0
+  };
+  var TVA = 1.055;
+
+  function r0(x) { return Math.round(x); }
+  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+
+  function dateLimite(cls, zone) {
+    if (zone === 'om') {
+      if (cls === 'G') return { date: '2028-01-01', label: '1er janvier 2028' };
+      if (cls === 'F') return { date: '2031-01-01', label: '1er janvier 2031' };
+      return null;
+    }
+    if (cls === 'G') return { date: '2025-01-01', label: 'depuis le 1er janvier 2025' };
+    if (cls === 'F') return { date: '2028-01-01', label: '1er janvier 2028' };
+    if (cls === 'E') return { date: '2034-01-01', label: '1er janvier 2034' };
+    return null;
+  }
+
+  function targetClass(cls, gain) {
+    var i = ORDER.indexOf(cls) - gain;
+    if (i < 0) i = 0;
+    return ORDER[i];
+  }
+
+  /* aide pour un projet donné */
+  function aide(o, cls, gainClasses, travauxTTC) {
+    if (!o.bailleur) return { montant: 0, note: 'Prime non due sans engagement de location en résidence principale.' };
+    var travauxHT = travauxTTC / TVA;
+    var profile = o.revenus || 'violet';
+    var passoire = (cls === 'E' || cls === 'F' || cls === 'G');
+    if (o.geste === 'aucune') return { montant: 0, note: 'Aucune aide demandée.' };
+    if (o.geste === 'pac') {
+      var forfait = GESTE[profile] || 0;
+      if (!passoire) return { montant: 0, note: 'Le parcours par geste pour un logement F ou G est prolongé jusqu’au 31 décembre 2027 ; hors F ou G, vérifiez l’éligibilité du logement.' };
+      return {
+        montant: Math.min(forfait, travauxTTC), travauxHT: travauxHT,
+        note: 'Forfait pompe à chaleur air/eau (' + profile + '), dans la limite du plafond de dépense du geste.'
+      };
+    }
+    /* rénovation d'ampleur */
+    if (!passoire) return { montant: 0, note: 'La rénovation d’ampleur est réservée aux logements E, F ou G.' };
+    if (gainClasses < 2) return { montant: 0, note: 'Il faut au moins deux classes gagnées pour la rénovation d’ampleur : avec une seule classe, seule une aide par geste est possible.' };
+    var plafond = gainClasses >= 3 ? 40000 : 30000;
+    var taux = AMPLE[profile] || 0;
+    var base = Math.min(travauxHT, plafond);
+    var montant = base * taux;
+    var ecr = ECRET[profile] * travauxTTC;
+    if (montant > ecr) montant = ecr;
+    return {
+      montant: montant, travauxHT: travauxHT, base: base, plafond: plafond, taux: taux,
+      note: 'Rénovation d’ampleur : ' + r0(taux * 100) + ' % de ' + r0(base) + ' € HT, plafond ' + r0(plafond) + ' € HT, écrêtement à ' + r0(ECRET[profile] * 100) + ' % du TTC.'
+    };
+  }
+
+  function compute(o) {
+    var cls = o.cls || 'F';
+    var type = o.type === 'maison' ? 'maison' : 'appartement';
+    var zone = o.zone === 'om' ? 'om' : 'metro';
+    var surface = Math.max(9, Number(o.surface) || 55);
+    var loyer = Math.max(0, Number(o.loyer) || 0);
+    var valeur = Math.max(0, Number(o.valeur) || 0);
+    var charges = Math.max(0, Number(o.charges) || 0);
+    var travaux = Math.max(0, Number(o.travaux) || 0);
+    var gain = Math.max(1, Math.min(6, Number(o.gain) || 2));
+    var horizon = Math.max(1, Math.min(30, Number(o.horizon) || 10));
+    var facture = Number(o.facture);
+    if (!(facture > 0)) facture = CEP_MID[cls] * surface * PRICE_EP;
+
+    var cible = targetClass(cls, gain);
+    var a = aide(o, cls, gain, travaux);
+    var reste = Math.max(0, travaux - a.montant);
+
+    /* loyers préservés : seulement si l'interdiction tombe dans l'horizon */
+    var lim = dateLimite(cls, zone);
+    var anneeInterdiction = lim ? parseInt(lim.date.slice(0, 4), 10) : 9999;
+    var nowYear = 2026;
+    var anneesPerdues = 0;
+    if (anneeInterdiction <= nowYear + horizon) {
+      anneesPerdues = nowYear + horizon - Math.max(anneeInterdiction, nowYear);
+      if (anneeInterdiction < nowYear) anneesPerdues = horizon; /* déjà interdit : tout l'horizon */
+    }
+    /* les travaux préservent exactement les années qui seraient perdues sans eux */
+    var loyersPreserves = loyer * 12 * anneesPerdues;
+    var loyersPerdus = loyer * 12 * anneesPerdues;
+
+    /* gel des loyers : F et G ne peuvent plus être indexés depuis août 2022.
+       Approximation triangulaire : 1,2 % par an perdus, cumulés en moyenne sur la moitié de l'horizon. */
+    var gel = (cls === 'F' || cls === 'G') ? loyer * 12 * 0.012 * horizon * horizon / 2 : 0;
+
+    /* énergie */
+    var cepAvant = CEP_MID[cls];
+    var cepApres = CEP_MID[cible];
+    if (cepApres >= cepAvant) cepApres = cepAvant * 0.85;
+    var consoApres = facture * (cepApres / cepAvant);
+    var energieAn = facture - consoApres;
+    var energie = energieAn * horizon;
+
+    /* valeur */
+    var decoteTaux = (DECOTE[type][cls] || 0);
+    var decote = valeur * decoteTaux;
+    var cibleNonPassoire = (ORDER.indexOf(cible) <= ORDER.indexOf('D'));
+    var valeurRecuperee = cibleNonPassoire ? decote : 0;
+
+    var gainTotal = loyersPreserves + energie + valeurRecuperee;
+    var gainNet = gainTotal - reste;
+    var fluxAn = (loyersPreserves + energie) / horizon;
+    var retour = fluxAn > 0 ? reste / fluxAn : null;
+
+    var baseRendementApres = valeur + reste;
+    var brutAv = valeur > 0 ? (loyer * 12) / valeur : 0;
+    var brutAp = baseRendementApres > 0 ? (loyer * 12) / baseRendementApres : 0;
+    var netAv = valeur > 0 ? ((loyer * 12 - charges) / valeur) : 0;
+    var netAp = baseRendementApres > 0 ? ((loyer * 12 - charges) / baseRendementApres) : 0;
+
+    var inaction = loyersPerdus + gel + decote;
+
+    return {
+      cls: cls, cible: cible, gain: gain, horizon: horizon, zone: zone, type: type,
+      surface: surface, loyer: loyer, valeur: valeur, travaux: travaux,
+      aide: r2(a.montant), aideNote: a.note, aideTaux: a.taux || 0, plafond: a.plafond || 0,
+      reste: r2(reste), facture: r2(facture),
+      limite: lim, anneesPerdues: anneesPerdues,
+      loyersPreserves: r2(loyersPreserves), loyersPerdus: r2(loyersPerdus),
+      gel: r2(gel), energie: r2(energie), energieAn: r2(energieAn),
+      decote: r2(decote), decoteTaux: decoteTaux, valeurRecuperee: r2(valeurRecuperee),
+      gainTotal: r2(gainTotal), gainNet: r2(gainNet), retour: retour === null ? null : r2(retour),
+      brutAv: brutAv, brutAp: brutAp, netAv: netAv, netAp: netAp,
+      inaction: r2(inaction), cepAvant: cepAvant, cepApres: r2(cepApres)
+    };
+  }
+
+  var BOUNDS = { A: [0, 70], B: [70, 110], C: [110, 180], D: [180, 250], E: [250, 330], F: [330, 420], G: [420, 600] };
+
+  function cepAt(cls, frac) {
+    var b = BOUNDS[cls] || [0, 70];
+    return b[0] + (b[1] - b[0]) * frac;
+  }
+
+  function after2027(cls, chauffage, frac) {
+    var i = ORDER.indexOf(cls);
+    if (chauffage !== 'elec') return { cls: cls, gain: 0, note: 'Chauffage non électrique : le facteur de conversion ne change pas la classe.' };
+    var f = (frac === 'bas') ? 0.2 : (frac === 'haut' ? 0.9 : 0.5);
+    var cep = cepAt(cls, f) * (1.7 / 1.9);
+    var ns = 'G';
+    if (cep < 70) ns = 'A';
+    else if (cep < 110) ns = 'B';
+    else if (cep < 180) ns = 'C';
+    else if (cep < 250) ns = 'D';
+    else if (cep < 330) ns = 'E';
+    else if (cep < 420) ns = 'F';
+    var ni = ORDER.indexOf(ns);
+    if (ni > i) ni = i;
+    return { cls: ORDER[ni], gain: i - ni, cep: cep, avant: cepAt(cls, f) };
+  }
+
+  return {
+    CEP_MID: CEP_MID, ORDER: ORDER, DECOTE: DECOTE, dateLimite: dateLimite, cepAt: cepAt,
+    targetClass: targetClass, aide: aide, compute: compute, after2027: after2027, r2: r2
+  };
+})();
+/*FR-ENGINE-END*/
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var eur2 = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
+  var pctF = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 });
+  var num = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+
+  function read() {
+    return {
+      type: $('type').value, cls: $('cls').value, zone: $('zone').value,
+      surface: parseFloat($('surface').value) || 55,
+      loyer: parseFloat($('loyer').value) || 0,
+      valeur: parseFloat($('valeur').value) || 0,
+      charges: parseFloat($('charges').value) || 0,
+      travaux: parseFloat($('travaux').value) || 0,
+      gain: parseInt($('gain').value, 10) || 2,
+      geste: $('geste').value, revenus: $('revenus').value,
+      facture: parseFloat($('facture').value) || 0,
+      horizon: parseInt($('horizon').value, 10) || 10,
+      bailleur: $('bailleur').checked
+    };
+  }
+
+  /* statut locatif + échelle + frise */
+  function renderStatut(o) {
+    var lim = DPE.dateLimite(o.cls, o.zone);
+    var box = $('statut');
+    var main = $('st-main'), sub = $('st-sub');
+    if (!lim) {
+      box.className = 'statut ok';
+      main.textContent = 'Louable sans échéance';
+      sub.textContent = 'Classe D ou mieux : aucune interdiction de location n’est prévue par le calendrier de décence.';
+    } else if (lim.date === '2025-01-01') {
+      box.className = 'statut err';
+      main.textContent = 'Location interdite';
+      sub.textContent = 'Depuis le 1er janvier 2025, un bail G ne peut plus être signé, renouvelé ni reconduit en métropole. Le logement n’est plus considéré comme décent.';
+    } else if (lim.date === '2028-01-01') {
+      box.className = 'statut warn';
+      main.textContent = 'Interdiction au 1er janvier 2028';
+      sub.textContent = 'Il reste un peu plus d’un an pour sortir du statut de passoire. Un bail en cours tient jusqu’à son renouvellement.';
+    } else if (lim.date === '2031-01-01') {
+      box.className = 'statut warn';
+      main.textContent = 'Interdiction au 1er janvier 2031';
+      sub.textContent = 'Calendrier spécifique à l’outre-mer pour les logements F.';
+    } else {
+      box.className = 'statut warn';
+      main.textContent = 'Interdiction au 1er janvier 2034';
+      sub.textContent = 'La classe E reste louable jusqu’en 2034. C’est le bon moment pour un plan de travaux long.';
+    }
+
+    var cells = $('scale').children;
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].className = DPE.ORDER[i].toLowerCase() + (DPE.ORDER[i] === o.cls ? ' on' : '');
+    }
+
+    var tl = $('tline');
+    tl.innerHTML = '';
+    var rows = [
+      ['2025', 'G interdit à la location', 'Classe G non décente depuis le 1er janvier 2025 en métropole'],
+      ['2028', 'F interdit à la location', 'Classe F non décente à partir du 1er janvier 2028'],
+      ['2034', 'E interdit à la location', 'Classe E non décente à partir du 1er janvier 2034']
+    ];
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      var state = '';
+      if (o.zone === 'metro') {
+        if (o.cls === r[0] || (r[0] === '2025' && o.cls === 'G') || (r[0] === '2028' && o.cls === 'F') || (r[0] === '2034' && o.cls === 'E')) state = r[0] === '2025' ? ' done' : ' next';
+      }
+      li.className = state.trim();
+      li.innerHTML = '<b>' + r[1] + '</b><span>' + r[2] + '</span>';
+      tl.appendChild(li);
+    });
+  }
+
+  function render() {
+    var o = read();
+    renderStatut(o);
+    var r = DPE.compute(o);
+
+    $('r-gainnet').textContent = eur.format(r.gainNet);
+    $('r-sub').textContent = 'sur ' + r.horizon + ' ans, après ' + eur.format(r.reste) + ' de reste à charge';
+    $('r-pill').textContent = r.gainNet >= 0 ? 'Les travaux se remboursent' : 'Les travaux ne se remboursent pas seuls';
+
+    $('k-reste').textContent = eur.format(r.reste);
+    $('k-aide').textContent = eur.format(r.aide);
+    $('k-loyers').textContent = eur.format(r.loyersPreserves);
+    $('k-energie').textContent = eur.format(r.energie);
+    $('k-valeur').textContent = eur.format(r.valeurRecuperee);
+    $('k-retour').textContent = r.retour === null ? '—' : (r.retour.toFixed(1) + ' ans');
+
+    $('t-travaux').textContent = eur.format(r.travaux);
+    $('t-travaux-sub').textContent = 'soit ' + eur.format(r.travaux / r.surface) + ' par m²';
+    $('t-aide').textContent = eur.format(r.aide);
+    $('t-aide-sub').textContent = r.aideNote;
+    $('t-reste').textContent = eur.format(r.reste);
+    $('t-loyers').textContent = eur.format(r.loyersPreserves);
+    $('t-loyers-sub').textContent = r.anneesPerdues > 0 ? ('après ' + r.anneesPerdues + ' an' + (r.anneesPerdues > 1 ? 's' : '') + ' sans pouvoir louer') : 'l’interdiction ne tombe pas dans l’horizon';
+    $('t-energie').textContent = eur.format(r.energie);
+    $('t-valeur').textContent = eur.format(r.valeurRecuperee);
+    $('t-valeur-sub').textContent = r.valeurRecuperee > 0 ? ('décote de ' + pctF.format(r.decoteTaux) + ' récupérée en passant en ' + r.cible) : ('la cible ' + r.cible + ' reste une passoire : la décote n’est pas récupérée');
+    $('t-gain').textContent = eur.format(r.gainNet);
+    $('t-gain-sub').textContent = eur.format(r.gainTotal) + ' de gains − ' + eur.format(r.reste) + ' de travaux';
+
+    var co = $('callout-text');
+    if (r.gainNet < 0) {
+      co.innerHTML = '<b>À cet horizon, la rénovation ne se rembourse pas.</b> Il manque ' + eur.format(-r.gainNet) + '. Allongez l’horizon, réduisez le budget travaux ou vérifiez la tranche de revenus : c’est souvent l’aide qui fait basculer le calcul.';
+    } else if (r.retour !== null && r.retour > r.horizon) {
+      co.innerHTML = '<b>Rentable, mais lentement.</b> Le reste à charge de ' + eur.format(r.reste) + ' se rembourse en ' + r.retour.toFixed(1) + ' ans, au-delà de l’horizon de ' + r.horizon + ' ans.';
+    } else {
+      co.innerHTML = '<b>Le calcul passe.</b> Reste à charge de ' + eur.format(r.reste) + ', retour en ' + (r.retour === null ? '—' : r.retour.toFixed(1) + ' ans') + ', gain net de ' + eur.format(r.gainNet) + ' sur ' + r.horizon + ' ans. La valeur récupérée (' + eur.format(r.valeurRecuperee) + ') n’est réalisée qu’à la vente.';
+    }
+
+    $('y-brut-av').textContent = pctF.format(r.brutAv);
+    $('y-brut-ap').textContent = pctF.format(r.brutAp);
+    $('y-net-av').textContent = pctF.format(r.netAv);
+    $('y-net-ap').textContent = pctF.format(r.netAp);
+
+    $('k-perdus').textContent = eur.format(r.loyersPerdus);
+    $('k-gel').textContent = eur.format(r.gel);
+    $('k-decote').textContent = eur.format(r.decote);
+    $('k-inaction').textContent = eur.format(r.inaction);
+
+    $('q-label').textContent = (o.type === 'maison' ? 'Maison' : 'Appartement') + ' ' + num.format(o.surface) + ' m², classe ' + r.cls + ', loué ' + eur.format(o.loyer) + '/mois';
+    $('q-value').textContent = eur.format(r.reste);
+    $('q-text').innerHTML = 'Avec ' + eur.format(r.travaux) + ' de travaux, une aide de ' + eur.format(r.aide) + ' et une cible ' + r.cible + ' : ' +
+      (r.gainNet >= 0
+        ? 'le projet rapporte ' + eur.format(r.gainNet) + ' de plus qu’il ne coûte sur ' + r.horizon + ' ans, retour en ' + (r.retour === null ? '—' : r.retour.toFixed(1) + ' ans') + '.'
+        : 'il manque ' + eur.format(-r.gainNet) + ' pour équilibrer sur ' + r.horizon + ' ans.') +
+      ' Sans travaux, l’inaction coûte ' + eur.format(r.inaction) + ' en loyers perdus, gel et décote.';
+
+    $('facture-note').textContent = 'Estimation à partir de la classe ' + r.cls + ' et de ' + num.format(o.surface) + ' m² (' + eur.format(r.facture) + '). Remplacez-la par la facture réelle du locataire si vous l’avez.';
+    $('foot-aide').textContent = 'Aides au 1er septembre 2026 · hypothèse cible ' + r.cible + '.';
+  }
+
+  ['type', 'cls', 'zone', 'surface', 'loyer', 'valeur', 'charges', 'travaux', 'gain', 'geste', 'revenus', 'facture', 'horizon', 'bailleur'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.chip[data-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $(b.getAttribute('data-set')).value = b.getAttribute('data-val');
+      render();
+    });
+  });
+  $('reset').addEventListener('click', function () {
+    ['surface', 'loyer', 'valeur', 'charges', 'travaux', 'facture'].forEach(function (id) { });
+    $('surface').value = 55; $('loyer').value = 900; $('valeur').value = 180000; $('charges').value = 1800;
+    $('travaux').value = 24000; $('facture').value = 1856; $('gain').value = 2; $('geste').value = 'ample';
+    $('revenus').value = 'violet'; $('horizon').value = 10; $('cls').value = 'F'; $('type').value = 'appartement';
+    $('zone').value = 'metro'; $('bailleur').checked = true;
+    render();
+  });
+
+  /* module 2027 */
+  function render2027() {
+    var cls = $('dpe2').value;
+    var ch = $('chauffage').value;
+    var pos = $('position').value;
+    var r = DPE.after2027(cls, ch, pos);
+    var box = $('dpe2-statut');
+    if (r.gain > 0) {
+      box.className = 'statut ok';
+      $('dpe2-main').textContent = cls + ' → ' + r.cls;
+      $('dpe2-sub').textContent = 'Gain possible d’une classe' + (r.gain > 1 ? ' et plus' : '') + ' grâce au facteur 1,7. La classe ' + r.cls + ' sort de la catégorie passoire si elle passe en D ou mieux.';
+    } else {
+      box.className = 'statut warn';
+      $('dpe2-main').textContent = ch === 'elec' ? (cls + ' → ' + cls) : 'Pas d’effet';
+      $('dpe2-sub').textContent = ch === 'elec'
+        ? 'Avec une consommation au milieu de la classe, le facteur 1,7 ne suffit pas à changer d’étiquette. Un logement en bas de classe peut toutefois basculer.'
+        : 'Le facteur de conversion ne concerne que l’électricité : votre classe ne change pas.';
+    }
+  }
+  ['dpe2', 'chauffage', 'position'].forEach(function (id) {
+    $(id).addEventListener('change', render2027);
+  });
+
+  /* lien profond pour partage et tests : ?cls=G&loyer=900&travaux=24000 */
+  try {
+    var qs = new URLSearchParams(location.search);
+    ['type', 'cls', 'zone', 'surface', 'loyer', 'valeur', 'charges', 'travaux', 'gain', 'geste', 'revenus', 'horizon'].forEach(function (k) {
+      if (qs.get(k)) $(k).value = qs.get(k);
+    });
+  } catch (e) {}
+
+  render();
+  render2027();
+})();
+</script>
+
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="fr" data-report-title="DPE : louer ou rénover — résultat" data-report-target=".result-card" data-cta-href="https://jwrkh0943-ctrl.github.io/fr-calc/dpe-renovation-roi.html#calc" data-cta-label="Refaire le calcul" data-cta-note="DPE, aides et loyers"></script>
+</body>
+</html>
