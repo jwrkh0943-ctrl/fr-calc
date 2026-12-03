@@ -862,9 +862,19 @@ var DPE = (function () {
     $('foot-aide').textContent = 'Aides au 1er septembre 2026 · hypothèse cible ' + r.cible + '.';
   }
 
+  var billTouched = false;
+  $('facture').addEventListener('input', function () { billTouched = true; });
+
+  /* tant que la facture n'est pas saisie, elle suit la classe et la surface */
+  function syncBill() {
+    if (billTouched) return;
+    var cls = $('cls').value, surf = parseFloat($('surface').value) || 55;
+    $('facture').value = Math.round(DPE.CEP_MID[cls] * surf * 0.11);
+  }
+
   ['type', 'cls', 'zone', 'surface', 'loyer', 'valeur', 'charges', 'travaux', 'gain', 'geste', 'revenus', 'facture', 'horizon', 'bailleur'].forEach(function (id) {
-    $(id).addEventListener('input', render);
-    $(id).addEventListener('change', render);
+    $(id).addEventListener('input', function () { if (id === 'cls' || id === 'surface') syncBill(); render(); });
+    $(id).addEventListener('change', function () { if (id === 'cls' || id === 'surface') syncBill(); render(); });
   });
   document.querySelectorAll('.chip[data-set]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -878,6 +888,8 @@ var DPE = (function () {
     $('travaux').value = 24000; $('facture').value = 1856; $('gain').value = 2; $('geste').value = 'ample';
     $('revenus').value = 'violet'; $('horizon').value = 10; $('cls').value = 'F'; $('type').value = 'appartement';
     $('zone').value = 'metro'; $('bailleur').checked = true;
+    billTouched = false;
+    syncBill();
     render();
   });
 
@@ -912,6 +924,7 @@ var DPE = (function () {
     });
   } catch (e) {}
 
+  syncBill();
   render();
   render2027();
 })();
