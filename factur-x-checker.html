@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr" data-site="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vérificateur Factur-X : XML et 4 nouvelles mentions (2026) | Chiffre Lab</title>
+<meta name="description" content="Vérifiez gratuitement une facture Factur-X ou un XML CII/UBL : champs obligatoires, SIREN, adresse de livraison, nature de l'opération, TVA et totaux. Plus le calendrier de la facturation électronique : réception au 1er septembre 2026, émission 2026 pour les grandes entreprises et ETI, 2027 pour les PME. Sans inscription, dans votre navigateur.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#1c3f94">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chiffre Lab">
+<meta property="og:title" content="Vérificateur Factur-X : XML et 4 nouvelles mentions (2026)">
+<meta property="og:description" content="Factur-X, CII ou UBL : contrôlez les mentions obligatoires et les totaux avant d'envoyer, et voyez votre date d'obligation.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3f94'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Vérificateur Factur-X 2026",
+  "url":"https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Tout navigateur",
+  "browserRequirements":"JavaScript requis",
+  "inLanguage":"fr-FR",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Contrôle une facture électronique Factur-X, CII ou UBL : champs obligatoires, SIREN, adresse de livraison, nature de l'opération, taux de TVA et cohérence des totaux."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Chiffre Lab","item":"https://jwrkh0943-ctrl.github.io/fr-calc/"},
+    {"@type":"ListItem","position":2,"name":"Vérificateur Factur-X","item":"https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Un PDF suffit-il pour la facturation électronique ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Non. Une facture électronique doit être structurée et lisible par une machine. Le format mixte Factur-X (PDF/A-3 contenant un XML CII) est admis : votre client lit le PDF, son logiciel lit le XML. Un PDF simple envoyé par e-mail ne relève pas de la facturation électronique."}
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles sont les quatre nouvelles mentions obligatoires ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Décret n° 2022-1299 du 7 octobre 2022 : le SIREN du client, l'adresse de livraison des biens si elle diffère de l'adresse de facturation, la nature des opérations (livraisons de biens, prestations de services ou les deux) et la mention « Option pour le paiement de la taxe d'après les débits » lorsque le prestataire a exercé cette option."}
+    },
+    {
+      "@type": "Question",
+      "name": "À quelle date suis-je concerné ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. Les grandes entreprises et les ETI doivent aussi en émettre depuis cette date ; les PME et micro-entreprises à partir du 1er septembre 2027. Les quatre nouvelles mentions suivent le même calendrier."}
+    },
+    {
+      "@type": "Question",
+      "name": "Mes factures sont-elles envoyées quelque part ?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Non. Le fichier est lu et contrôlé dans votre navigateur, sans envoi vers un serveur. Aucun compte n'est nécessaire. Seule la mesure d'audience (Google Analytics 4, IP anonymisée) est chargée ; le contenu de vos factures ne la traverse jamais."}
+    }
+  ]
+}
+</script>
+<style>
+/* page-specific additions on top of styles.css */
+.checker-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+@media(max-width:900px){.checker-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.panel h2{font-size:16.5px;margin-bottom:4px}
+.panel .sub{font-size:12.8px;color:var(--sub);margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line-strong);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:inherit}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.drop{border:2px dashed var(--line-strong);border-radius:14px;background:var(--card-2);padding:18px 14px;text-align:center}
+.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop p{margin:0;font-size:13.2px;color:var(--sub)}
+.drop .big{font-size:24px;line-height:1.2}
+.mini-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+textarea{width:100%;min-height:150px;font-family:var(--num);font-size:12px;line-height:1.55;padding:12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.privacy{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--good);font-weight:700;margin-top:10px}
+.verdict{border-radius:14px;padding:13px 15px;background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 25%,transparent)}
+.verdict.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.verdict.err{background:#fdecea;border-color:#f0c4bf}
+.verdict .k{font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin:0}
+.verdict .v{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:3px 0;line-height:1.3}
+.verdict.err .v{color:#a3231b}
+.verdict.warn .v{color:var(--warn)}
+.verdict p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.scoreline{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:9px 0 0;gap:8px}
+.findings{margin-top:10px;max-height:340px;overflow:auto}
+.finding{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.finding:last-child{border-bottom:0}
+.finding .i{font-weight:800;text-align:center}
+.finding.err .i{color:#a3231b}
+.finding.warn .i{color:var(--warn)}
+.finding.ok .i{color:var(--good)}
+.finding.info .i{color:var(--brand)}
+.finding .t{font-weight:700;font-size:13px;color:var(--ink)}
+.finding .br{display:inline-block;font-size:10.5px;font-weight:750;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:1px 6px;margin-left:6px}
+.finding .d{font-size:12.4px;color:var(--sub);line-height:1.55}
+.finding .fix{display:block;margin-top:2px;font-size:12.4px;color:var(--ink-2)}
+.summary{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12.8px;color:var(--sub)}
+.srow b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+.srow.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:7px;font-weight:750;font-size:13.5px}
+.month-table{font-size:13px}
+.month-table td:first-child{white-space:nowrap;font-weight:700}
+.month-table td{vertical-align:top}
+.flag{font-size:11px;font-weight:750;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.flag.now{background:var(--good-soft);color:var(--good)}
+.flag.soon{background:var(--warn-soft);color:var(--warn)}
+</style>
+</head>
+<body data-site="fr">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Chiffre Lab</span></a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="calculateur-auto-entrepreneur.html">Cotisations</a>
+      <a href="calculateur-tjm-freelance.html">TJM</a>
+      <a href="factur-x-checker.html" aria-current="page">Factur-X</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Facturation électronique · calendrier 2026-2027</span>
+    <h1>Votre facture passera-t-elle <span class="hl">chez votre client</span> ?</h1>
+    <p class="lede">
+      Depuis le 1<sup>er</sup> septembre 2026, toutes les entreprises doivent pouvoir <b>recevoir</b> des factures électroniques ;
+      l'obligation d'en <b>émettre</b> arrive pour les PME au 1<sup>er</sup> septembre 2027. Déposez votre fichier Factur-X, CII ou UBL :
+      vous verrez en quelques secondes les mentions manquantes, les SIREN absents et les totaux qui ne tombent pas juste.
+      Tout se passe dans votre navigateur.
+    </p>
+    <div class="hero-meta">
+      <span>📅 Réception : 1<sup>er</sup> sept. 2026 · Émission PME : 1<sup>er</sup> sept. 2027</span>
+      <span>🧾 Factur-X · CII · UBL (EN 16931)</span>
+      <span>🔒 Aucun envoi de fichier</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="margin-bottom:6px">Votre date, en une réponse</h2>
+    <p class="sub">Choisissez votre taille : le calendrier ne dépend que d'elle, pas de votre chiffre d'affaires exact.</p>
+    <div class="panel" style="max-width:640px">
+      <div class="field">
+        <label for="size">Taille de l'entreprise</label>
+        <div class="input-row">
+          <select id="size">
+            <option value="ge">Grande entreprise (≥ 5 000 salariés ou CA &gt; 1,5 Md €)</option>
+            <option value="eti">ETI (250 à 4 999 salariés)</option>
+            <option value="pme" selected>PME (moins de 250 salariés)</option>
+            <option value="micro">Micro-entreprise</option>
+          </select>
+        </div>
+      </div>
+      <div class="verdict" id="deadlineBox">
+        <p class="k">Émission obligatoire à partir du</p>
+        <p class="v" id="deadlineTitle">1<sup>er</sup> septembre 2027</p>
+        <p id="deadlineText">Vous devez pouvoir recevoir dès le 1<sup>er</sup> septembre 2026 et émettre à partir du 1<sup>er</sup> septembre 2027. Les quatre nouvelles mentions s'appliquent à la même date.</p>
+      </div>
+      <p class="field-note" style="margin-top:9px">Source : article 289 bis du CGI, loi de finances pour 2024 (art. 91), service-public.fr (fiche vérifiée en août 2026). Une plateforme agréée est obligatoire pour émettre et recevoir.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="margin-bottom:6px">Contrôler un fichier</h2>
+    <p class="sub">Déposez le XML (ou le XML extrait du PDF Factur-X) — jamais le PDF entier, dont le XML est illisible ici.</p>
+
+    <div class="checker-grid">
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Mode de saisie">
+          <button type="button" role="tab" aria-selected="true" data-tab="file">Fichier</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="paste">Coller le XML</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="demo">Exemple</button>
+        </div>
+
+        <div data-pane="file">
+          <div class="drop" id="drop">
+            <p class="big" aria-hidden="true">📄</p>
+            <p><b>Glissez votre XML ici</b> ou choisissez un fichier</p>
+            <div class="mini-actions"><button class="btn btn-ghost btn-sm" type="button" id="pick">Choisir un fichier</button></div>
+            <p class="field-note" id="fileName">Aucun fichier sélectionné</p>
+            <input type="file" id="file" accept=".xml,.cii,.ubl,application/xml,text/xml" class="sr-only">
+          </div>
+        </div>
+
+        <div data-pane="paste" hidden>
+          <label class="sr-only" for="xmlIn">Contenu XML</label>
+          <textarea id="xmlIn" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;rsm:CrossIndustryInvoice …&gt;"></textarea>
+          <div style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" id="pasteCheck">Vérifier</button></div>
+        </div>
+
+        <div data-pane="demo" hidden>
+          <p class="field-note" style="margin-top:0">Deux factures fictives : une conforme, une avec les erreurs que l'on voit le plus souvent.</p>
+          <div class="mini-actions" style="justify-content:flex-start">
+            <button class="btn btn-primary btn-sm" type="button" id="demoOk">Exemple conforme</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="demoBad">Exemple avec erreurs</button>
+          </div>
+        </div>
+
+        <p class="privacy"><span aria-hidden="true">🔒</span> Le fichier reste sur votre appareil.</p>
+      </div>
+
+      <div class="panel" aria-live="polite" id="checkResult" data-report>
+        <div class="verdict" id="verdictCard">
+          <p class="k">Résultat</p>
+          <p class="v" id="verdictTitle">Aucun fichier</p>
+          <p id="verdictText">Déposez une facture ou chargez un exemple pour lancer le contrôle.</p>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="scoreBar" style="width:0"></i></div>
+        <div class="scoreline"><span id="scoreNote">0 contrôle</span><span id="scorePct"></span></div>
+
+        <div class="summary" id="summary" hidden>
+          <div class="srow"><span>Format</span><b id="fFormat">–</b></div>
+          <div class="srow"><span>Numéro</span><b id="fNo">–</b></div>
+          <div class="srow"><span>Date</span><b id="fDate">–</b></div>
+          <div class="srow"><span>Vendeur</span><b id="fSeller">–</b></div>
+          <div class="srow"><span>Client</span><b id="fBuyer">–</b></div>
+          <div class="srow"><span>Total HT</span><b id="fNet">–</b></div>
+          <div class="srow"><span>TVA</span><b id="fVat">–</b></div>
+          <div class="srow total"><span>Total TTC</span><b id="fGross">–</b></div>
+        </div>
+
+        <div class="findings" id="findings"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Ce que le contrôle vérifie</h2>
+    <p>Les libellés suivent la norme EN 16931 (BT = <i>Business Term</i>). Factur-X est un XML CII ; l'arrêté du 27 juillet 2026 admet aussi les profils EN 16931 et EXTENDED-CTC-FR en UBL. Le contrôleur détecte donc la syntaxe avant de lire les champs.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Champ</th><th>Contenu</th><th>Si absent</th></tr></thead>
+        <tbody>
+          <tr><td>BT-1 / BT-2 / BT-3</td><td>Numéro, date d'émission (AAAA-MM-JJ) et type (380 facture, 381 avoir)</td><td>Erreur</td></tr>
+          <tr><td>BT-5</td><td>Devise — EUR en pratique pour le marché français</td><td>Erreur ; autre devise signalée</td></tr>
+          <tr><td>BT-27 / BT-44</td><td>Nom du vendeur / du client</td><td>Erreur</td></tr>
+          <tr><td>BT-30 / BT-47</td><td>SIREN du vendeur et du client (9 chiffres, schéma 0009 ou « FC »)</td><td>Avertissement — nouvelle mention</td></tr>
+          <tr><td>BT-31 / BT-48</td><td>Numéro de TVA intracommunautaire (FR + 2 + 9)</td><td>Avertissement</td></tr>
+          <tr><td>BG-13</td><td>Adresse de livraison, si différente de l'adresse du client</td><td>Note</td></tr>
+          <tr><td>BT-3 + texte</td><td>Nature de l'opération : biens, services ou les deux</td><td>Note (détection textuelle)</td></tr>
+          <tr><td>BT-106 / BT-109 / BT-110 / BT-112 / BT-115</td><td>Total lignes, HT, TVA, TTC et net à payer</td><td>Erreur si les totaux ne se recoupent pas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">S'ajoutent le contrôle du taux par catégorie (20 % / 10 % / 5,5 % / 2,1 % / 0 %), la somme des bases taxables, l'échéance et un repérage de la mention « option pour le paiement de la taxe d'après les débits ».</p>
+    <div class="callout warn" style="margin-top:12px">
+      <span class="ci" aria-hidden="true">⚠️</span>
+      <div>Ce contrôle ne remplace pas une validation réglementaire complète (règles Schematron, profils EXTENDED-CTC-FR, annuaire et plateforme agréée). Il trouve les erreurs qui font qu'une facture est rejetée ou renvoyée par le service comptable du client.</div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Le calendrier, sans approximation</h2>
+    <div class="tbl-wrap">
+      <table class="srctbl month-table">
+        <thead><tr><th>Date</th><th>Qui</th><th>Ce qui devient obligatoire</th></tr></thead>
+        <tbody>
+          <tr><td>1<sup>er</sup> sept. 2026</td><td>Toutes les entreprises assujetties établies en France</td><td><span class="flag now">En vigueur</span> Recevoir des factures électroniques</td></tr>
+          <tr><td>1<sup>er</sup> sept. 2026</td><td>Grandes entreprises et ETI</td><td><span class="flag now">En vigueur</span> Émettre · 4 nouvelles mentions · e-reporting</td></tr>
+          <tr><td>1<sup>er</sup> sept. 2027</td><td>PME et micro-entreprises</td><td><span class="flag soon">À venir</span> Émettre · 4 nouvelles mentions · e-reporting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Les quatre mentions ajoutées par le décret n° 2022-1299 du 7 octobre 2022 : le <b>SIREN du client</b>, l'<b>adresse de livraison</b> des biens si elle diffère de l'adresse de facturation, la <b>nature des opérations</b> (livraisons de biens, prestations de services, ou les deux) et la mention «&nbsp;<b>Option pour le paiement de la taxe d'après les débits</b>&nbsp;» si vous avez exercé cette option.</p>
+    <p>Les factures passent par une <b>plateforme agréée</b> (PA) : elle transmet la facture au client, la dépose dans son espace et alimente l'administration. Un PDF envoyé par e-mail ne suffit plus pour une opération entre entreprises établies en France.</p>
+    <p class="small">Sources : service-public.fr (fiche facturation, vérifiée le 7 août 2026), impots.gouv.fr (guide pratique de démarrage au 1<sup>er</sup> septembre 2026), arrêté du 27 juillet 2026 sur les formats admis.</p>
+  </section>
+
+  <section class="section faq">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Mon logiciel produit un PDF : est-ce suffisant ?</summary>
+      <p>Non, sauf s'il s'agit d'un PDF/A-3 Factur-X contenant le XML. Le PDF seul est une facture « papier numérique » : lisible par un humain, pas par une plateforme agréée. Demandez à votre éditeur le bouton « exporter Factur-X » ou « XML ».</p>
+    </details>
+    <details>
+      <summary>Je suis micro-entrepreneur en franchise de TVA : suis-je concerné ?</summary>
+      <p>Oui. La réforme vise les assujettis, y compris ceux en franchise en base. Vous n'affichez pas de TVA, mais vous devez pouvoir recevoir une facture électronique depuis le 1<sup>er</sup> septembre 2026 et en émettre à partir du 1<sup>er</sup> septembre 2027.</p>
+    </details>
+    <details>
+      <summary>Quelles opérations restent hors du champ ?</summary>
+      <p>Les ventes aux particuliers (B2C), les opérations avec des entreprises non établies en France et les exportations ne relèvent pas de la facturation électronique B2B ; elles relèvent de l'e-reporting lorsque vous êtes assujetti à la TVA en France.</p>
+    </details>
+    <details>
+      <summary>Le fichier est-il conservé quelque part ?</summary>
+      <p>Non. Il est lu en mémoire dans votre navigateur et disparaît dès que vous fermez l'onglet. Aucun serveur, aucun compte, aucune copie. Seule la statistique de visite (Google Analytics 4, IP anonymisée) est chargée.</p>
+    </details>
+  </section>
+
+  <section class="section">
+    <div class="cta-card">
+      <h3>Facturer sans y penser chaque mois</h3>
+      <p>Relier vos factures à votre boîte mail et à votre comptable évite les ressaisies : Make déclenche le dépôt, l'archivage et la relance à votre place (35 % sur le premier tarif). Le pack Client-Ops rassemble devis, factures, relances et dossier client prêts à l'emploi (29 $).</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" target="_blank" rel="noopener sponsored" data-aff="make">Tester Make gratuitement</a>
+        <a class="btn btn-ghost" href="https://7118239603124.gumroad.com/l/freelancer-client-ops-automation-pack" target="_blank" rel="noopener sponsored" data-aff="gumroad">Voir le pack 29 $</a>
+      </div>
+      <p class="disclosure">Liens partenaires : une inscription via ces liens peut nous rémunérer, sans changer le prix pour vous.</p>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Voir aussi</h2>
+    <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/de-rechner/xrechnung-checker.html" hreflang="de" style="display:block"><dt>Allemagne · XRechnung</dt><dd style="font-size:14px;letter-spacing:0">Contrôle XML et obligations 2027/2028 →</dd></a>
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html" hreflang="es" style="display:block"><dt>Espagne · Verifactu</dt><dd style="font-size:14px;letter-spacing:0">QR, chaîne de hachage et dates 2027-2029 →</dd></a>
+    </div>
+    <p class="small" style="margin-top:12px">Chiffre Lab est un outil indépendant, sans lien avec la DGFiP, l'AIFE ou un ordre professionnel. Contrôle indicatif, à jour au 3 décembre 2026 — il ne remplace pas un avis fiscal ou comptable.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculateurs</h4>
+        <ul>
+          <li><a href="calculateur-auto-entrepreneur.html">Cotisations et revenu net</a></li>
+          <li><a href="calculateur-tjm-freelance.html">TJM freelance</a></li>
+          <li><a href="factur-x-checker.html">Vérificateur Factur-X</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Autres outils gratuits</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Chiffre Lab · tous les calculateurs</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (allemand)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">Cifra Lab (espagnol)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" hreflang="en">Trade Lab — CBAM &amp; EUDR (anglais)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/eu-ai-act-checker.html" hreflang="en">EU AI Act Checker (anglais)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ce site</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Confidentialité</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab (accueil)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Chiffre Lab · Contrôles vérifiés en décembre 2026. Pas de compte, pas de serveur : vos fichiers restent dans le navigateur.</p>
+    <p class="legal">Montants et dates indicatifs, sans valeur de conseil fiscal, comptable ou juridique.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+  var numFmt = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  /* ---------- calendrier ---------- */
+  function deadline() {
+    var v = $('size').value;
+    var box = $('deadlineBox');
+    if (v === 'ge' || v === 'eti') {
+      $('deadlineTitle').textContent = '1er septembre 2026';
+      $('deadlineText').textContent = 'Vous devez recevoir et émettre depuis le 1er septembre 2026, avec les quatre nouvelles mentions et l\'e-reporting. Si ce n\'est pas encore fait, c\'est à régulariser maintenant.';
+      box.className = 'verdict err';
+    } else {
+      $('deadlineTitle').textContent = '1er septembre 2027';
+      $('deadlineText').textContent = 'Recevoir : déjà obligatoire depuis le 1er septembre 2026. Émettre et appliquer les quatre nouvelles mentions : à partir du 1er septembre 2027. Choisissez votre plateforme agréée avant l\'été 2027.';
+      box.className = 'verdict warn';
+    }
+  }
+  $('size').addEventListener('change', deadline);
+  deadline();
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll('[data-tab]');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== b.getAttribute('data-tab'); });
+    });
+  });
+
+  /* ---------- helpers ---------- */
+  function txt(el) { return el ? (el.textContent || '').trim() : ''; }
+  function kid(el, name) {
+    if (!el) { return null; }
+    for (var i = 0; i < el.children.length; i++) { if (el.children[i].localName === name) { return el.children[i]; } }
+    return null;
+  }
+  function path(el, list) {
+    var cur = el;
+    for (var i = 0; i < list.length && cur; i++) { cur = kid(cur, list[i]); }
+    return cur;
+  }
+  function all(el, name) {
+    return el ? Array.prototype.slice.call(el.getElementsByTagName('*')).filter(function (n) { return n.localName === name; }) : [];
+  }
+  function money(s) {
+    if (s === null || s === undefined) { return null; }
+    var t = String(s).replace(/\s/g, '').replace(',', '.');
+    var v = parseFloat(t);
+    return isFinite(v) ? v : null;
+  }
+  function validDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) { return false; }
+    var d = new Date(s + 'T12:00:00Z');
+    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  }
+  function close(a, b, tol) { return a !== null && b !== null && Math.abs(a - b) <= (tol || 0.02); }
+  function eurTxt(v) { return v === null ? '–' : eur.format(v); }
+
+  /* ---------- extraction ---------- */
+  function extract(doc) {
+    var root = doc.documentElement;
+    var r = { syntax: '', root: root.localName, profile: '', currency: '', no: '', date: '', type: '',
+              buyerRef: '', seller: '', sellerSiren: '', sellerVat: '', buyer: '', buyerSiren: '', buyerVat: '',
+              hasShipTo: false, due: '', terms: '', linesNet: null, taxExcl: null, taxTotal: null,
+              taxIncl: null, payable: null, taxes: [], lines: [] };
+
+    if (root.localName === 'CrossIndustryInvoice') {
+      r.syntax = 'CII (Factur-X)';
+      var ctx = kid(root, 'ExchangedDocumentContext');
+      r.profile = txt(path(ctx, ['GuidelineSpecifiedDocumentContextParameter', 'ID']));
+      var ex = kid(root, 'ExchangedDocument');
+      if (ex) {
+        r.no = txt(kid(ex, 'ID'));
+        var ds = path(ex, ['IssueDateTime', 'DateTimeString']);
+        r.date = ds ? txt(ds) : '';
+        if (/^\d{8}$/.test(r.date)) { r.date = r.date.slice(0, 4) + '-' + r.date.slice(4, 6) + '-' + r.date.slice(6, 8); }
+        r.type = txt(kid(ex, 'TypeCode'));
+      }
+      var tx = kid(root, 'SupplyChainTradeTransaction');
+      var agr = kid(tx, 'ApplicableHeaderTradeAgreement');
+      var set = kid(tx, 'ApplicableHeaderTradeSettlement');
+      var del = kid(tx, 'ApplicableHeaderTradeDelivery');
+      if (agr) { r.buyerRef = txt(kid(agr, 'BuyerReference')); }
+      r.hasShipTo = !!(del && kid(del, 'ShipToTradeParty'));
+      if (agr) {
+        var sp = kid(agr, 'SellerTradeParty');
+        var bp = kid(agr, 'BuyerTradeParty');
+        if (sp) {
+          r.seller = txt(kid(sp, 'Name'));
+          var regs = all(sp, 'SpecifiedTaxRegistration');
+          regs.forEach(function (reg) {
+            var id = kid(reg, 'ID');
+            if (!id) { return; }
+            var scheme = (id.getAttribute('schemeID') || '').toUpperCase();
+            var val = txt(id);
+            if (scheme === 'VA' || scheme === 'VAT') { r.sellerVat = val; }
+            else if (scheme === 'FC' || val.replace(/\D/g, '').length === 9) { r.sellerSiren = val.replace(/\D/g, ''); }
+          });
+        }
+        if (bp) {
+          r.buyer = txt(kid(bp, 'Name'));
+          all(bp, 'SpecifiedTaxRegistration').forEach(function (reg) {
+            var id = kid(reg, 'ID');
+            if (!id) { return; }
+            var scheme = (id.getAttribute('schemeID') || '').toUpperCase();
+            var val = txt(id);
+            if (scheme === 'VA' || scheme === 'VAT') { r.buyerVat = val; }
+            else if (scheme === 'FC' || val.replace(/\D/g, '').length === 9) { r.buyerSiren = val.replace(/\D/g, ''); }
+          });
+        }
+      }
+      if (set) {
+        r.currency = txt(kid(set, 'InvoiceCurrencyCode'));
+        var terms = kid(set, 'SpecifiedTradePaymentTerms');
+        if (terms) {
+          r.terms = txt(kid(terms, 'Description'));
+          var dd = path(terms, ['DueDateDateTime', 'DateTimeString']);
+          if (dd) { r.due = txt(dd); if (/^\d{8}$/.test(r.due)) { r.due = r.due.slice(0, 4) + '-' + r.due.slice(4, 6) + '-' + r.due.slice(6, 8); } }
+        }
+        all(set, 'ApplicableTradeTax').forEach(function (t) {
+          r.taxes.push({
+            cat: txt(kid(t, 'CategoryCode')),
+            rate: money(txt(kid(t, 'RateApplicablePercent'))),
+            base: money(txt(kid(t, 'BasisAmount'))),
+            amount: money(txt(kid(t, 'CalculatedAmount')))
+          });
+        });
+        var sum = kid(set, 'SpecifiedTradeSettlementHeaderMonetarySummation');
+        if (sum) {
+          r.linesNet = money(txt(kid(sum, 'LineTotalAmount')));
+          r.taxExcl = money(txt(kid(sum, 'TaxBasisTotalAmount')));
+          r.taxTotal = money(txt(kid(sum, 'TaxTotalAmount')));
+          r.taxIncl = money(txt(kid(sum, 'GrandTotalAmount')));
+          r.payable = money(txt(kid(sum, 'DuePayableAmount')));
+        }
+      }
+      all(tx, 'IncludedSupplyChainTradeLineItem').forEach(function (ln) {
+        var ls = kid(ln, 'SpecifiedLineTradeSettlement');
+        r.lines.push({ net: ls ? money(txt(path(ls, ['SpecifiedTradeSettlementLineMonetarySummation', 'LineTotalAmount']))) : null });
+      });
+    } else if (root.localName === 'Invoice' || root.localName === 'CreditNote') {
+      r.syntax = 'UBL';
+      r.profile = txt(kid(root, 'CustomizationID'));
+      r.no = txt(kid(root, 'ID'));
+      r.date = txt(kid(root, 'IssueDate'));
+      r.type = txt(kid(root, root.localName === 'CreditNote' ? 'CreditNoteTypeCode' : 'InvoiceTypeCode'));
+      r.currency = txt(kid(root, 'DocumentCurrencyCode'));
+      r.buyerRef = txt(kid(root, 'BuyerReference'));
+      var due = txt(kid(root, 'DueDate'));
+      r.due = due;
+      var terms2 = kid(root, 'PaymentTerms');
+      if (terms2) { r.terms = txt(kid(terms2, 'Note')); }
+      var sup = kid(kid(root, 'AccountingSupplierParty'), 'Party');
+      var cus = kid(kid(root, 'AccountingCustomerParty'), 'Party');
+      function partyUBL(p) {
+        var o = { name: '', vat: '', siren: '' };
+        if (!p) { return o; }
+        o.name = txt(path(p, ['PartyLegalEntity', 'RegistrationName'])) || txt(kid(p, 'Name')) || txt(path(p, ['PartyName', 'Name']));
+        var ts = kid(p, 'PartyTaxScheme');
+        if (ts) { o.vat = txt(kid(ts, 'CompanyID')); }
+        var idn = kid(p, 'PartyIdentification');
+        if (idn) {
+          var id2 = kid(idn, 'ID');
+          if (id2 && (id2.getAttribute('schemeID') || '') === '0009') { o.siren = txt(id2).replace(/\D/g, ''); }
+        }
+        return o;
+      }
+      var so = partyUBL(sup), bo = partyUBL(cus);
+      r.seller = so.name; r.sellerVat = so.vat; r.sellerSiren = so.siren;
+      r.buyer = bo.name; r.buyerVat = bo.vat; r.buyerSiren = bo.siren;
+      r.hasShipTo = !!kid(root, 'Delivery');
+      var tt = kid(root, 'TaxTotal');
+      if (tt) {
+        r.taxTotal = money(txt(kid(tt, 'TaxAmount')));
+        all(tt, 'TaxSubtotal').forEach(function (sub) {
+          var cat = kid(sub, 'TaxCategory');
+          r.taxes.push({
+            cat: cat ? txt(kid(cat, 'ID')) : '',
+            rate: cat ? money(txt(kid(cat, 'Percent'))) : null,
+            base: money(txt(kid(sub, 'TaxableAmount'))),
+            amount: money(txt(kid(sub, 'TaxAmount')))
+          });
+        });
+      }
+      var lmt = kid(root, 'LegalMonetaryTotal');
+      if (lmt) {
+        r.linesNet = money(txt(kid(lmt, 'LineExtensionAmount')));
+        r.taxExcl = money(txt(kid(lmt, 'TaxExclusiveAmount')));
+        r.taxIncl = money(txt(kid(lmt, 'TaxInclusiveAmount')));
+        r.payable = money(txt(kid(lmt, 'PayableAmount')));
+      }
+      all(root, 'InvoiceLine').forEach(function (ln) {
+        r.lines.push({ net: money(txt(kid(ln, 'LineExtensionAmount'))) });
+      });
+    }
+    return r;
+  }
+
+  /* ---------- checks ---------- */
+  function check(doc, raw) {
+    var r = extract(doc);
+    var out = [];
+    function add(s, t, d, br, fix) { out.push({ s: s, t: t, d: d, br: br, fix: fix }); }
+
+    if (!r.syntax) {
+      add('err', 'Format non reconnu', 'La racine du fichier est « ' + r.root + ' ». Attendu : CrossIndustryInvoice (Factur-X) ou Invoice (UBL).', '', 'Vérifiez que vous ouvrez bien le XML et non le PDF.');
+      return { r: r, out: out };
+    }
+    add('ok', r.syntax + ' reconnu', r.profile ? 'Profil : ' + r.profile : 'Aucun profil déclaré.', '');
+
+    if (r.profile) {
+      var p = r.profile.toLowerCase();
+      if (p.indexOf('minimum') !== -1 || p.indexOf('basic-wl') !== -1) {
+        add('warn', 'Profil insuffisant pour la réforme', 'Les profils MINIMUM et BASIC WL ne contiennent pas toutes les données attendues par les plateformes agréées. L\'arrêté du 27 juillet 2026 retient les profils EN 16931 et EXTENDED-CTC-FR.', 'Profil', 'Exportez au minimum en profil EN 16931 (ou BASIC si votre outil ne propose pas mieux, en vérifiant les champs).');
+      } else if (p.indexOf('en16931') !== -1 || p.indexOf('extended') !== -1 || p.indexOf('basic') !== -1) {
+        add('ok', 'Profil compatible', 'Profil déclaré : ' + r.profile.split('#').pop(), 'Profil');
+      }
+    }
+
+    if (r.no) { add('ok', 'Numéro de facture présent', r.no, 'BT-1'); }
+    else { add('err', 'Numéro de facture manquant', 'Un numéro unique dans une séquence chronologique continue est obligatoire.', 'BT-1', 'Exemple : FA-2026-0087.'); }
+
+    if (r.date && validDate(r.date)) { add('ok', 'Date d\'émission valide', r.date, 'BT-2'); }
+    else if (r.date) { add('err', 'Date au mauvais format', '« ' + r.date + ' » n\'est pas une date AAAA-MM-JJ.', 'BT-2', 'Utilisez 2026-11-20, pas 20/11/2026.'); }
+    else { add('err', 'Date d\'émission manquante', 'La date d\'émission est une mention obligatoire.', 'BT-2'); }
+
+    if (r.type) {
+      if (['380', '381', '384', '389'].indexOf(r.type) !== -1) { add('ok', 'Type de document valide', r.type + (r.type === '380' ? ' (facture)' : r.type === '381' ? ' (avoir)' : ''), 'BT-3'); }
+      else { add('warn', 'Type de document inhabituel', 'Code « ' + r.type + ' » — les plateformes attendent surtout 380 (facture) et 381 (avoir).', 'BT-3'); }
+    } else { add('err', 'Type de document manquant', 'Sans code, la plateforme ne sait pas s\'il s\'agit d\'une facture ou d\'un avoir.', 'BT-3', '380 pour une facture.'); }
+
+    if (!r.currency) { add('err', 'Devise manquante', 'Le code devise est obligatoire.', 'BT-5'); }
+    else if (r.currency.toUpperCase() !== 'EUR') { add('warn', 'Devise différente de l\'EUR', 'Facture en ' + r.currency + '. Entre entreprises françaises, l\'euro est la règle ; une autre devise demande des mentions complémentaires.', 'BT-5'); }
+    else { add('ok', 'Devise EUR', 'Montants en euros.', 'BT-5'); }
+
+    if (r.seller) { add('ok', 'Nom du vendeur présent', r.seller, 'BT-27'); }
+    else { add('err', 'Nom du vendeur manquant', 'La dénomination sociale du vendeur est obligatoire.', 'BT-27'); }
+
+    if (r.sellerSiren && /^\d{9}$/.test(r.sellerSiren)) { add('ok', 'SIREN du vendeur présent', r.sellerSiren, 'BT-30'); }
+    else { add('warn', 'SIREN du vendeur absent', 'Le numéro SIREN (9 chiffres) figure sur toutes les factures ; dans un XML il se place dans l\'identifiant d\'enregistrement légal (schéma 0009 ou « FC »).', 'BT-30'); }
+
+    if (r.sellerVat && /^FR[0-9A-Z]{2}\d{9}$/.test(r.sellerVat.replace(/\s/g, '').toUpperCase())) { add('ok', 'TVA intracommunautaire du vendeur plausible', r.sellerVat, 'BT-31'); }
+    else if (r.sellerVat) { add('warn', 'TVA du vendeur à vérifier', '« ' + r.sellerVat + ' » ne suit pas le format FR + 2 caractères + 9 chiffres.', 'BT-31'); }
+    else { add('warn', 'TVA intracommunautaire du vendeur absente', 'Obligatoire pour les prestations et au-delà de 150 € HT ; en franchise de TVA, indiquez la mention correspondante.', 'BT-31'); }
+
+    if (r.buyer) { add('ok', 'Nom du client présent', r.buyer, 'BT-44'); }
+    else { add('err', 'Nom du client manquant', 'Sans destinataire identifié, la facture ne peut pas être transmise.', 'BT-44'); }
+
+    if (r.buyerSiren && /^\d{9}$/.test(r.buyerSiren)) { add('ok', 'SIREN du client présent', r.buyerSiren, 'BT-47'); }
+    else { add('warn', 'SIREN du client absent — nouvelle mention', 'Depuis le 1er septembre 2026 (PME : 1er septembre 2027), le SIREN du client est une mention obligatoire pour les opérations B2B.', 'Décret 2022-1299'); }
+
+    if (r.hasShipTo) { add('ok', 'Adresse de livraison présente', 'BG-13 renseignée.', 'BG-13'); }
+    else { add('info', 'Pas d\'adresse de livraison distincte', 'La mention n\'est exigée que si l\'adresse de livraison diffère de l\'adresse du client. Si c\'est le cas, ajoutez-la.', 'BG-13'); }
+
+    var lower = (raw || '').toLowerCase();
+    var nature = /livraison de biens|prestation de services|biens et services|livraisons de biens/.test(lower);
+    if (nature) { add('ok', 'Nature de l\'opération indiquée', 'Le texte mentionne la nature (biens, services ou les deux).', 'Décret 2022-1299'); }
+    else { add('warn', 'Nature de l\'opération non détectée', 'La facture doit préciser si elle porte des livraisons de biens, des prestations de services ou les deux. Aucune mention trouvée dans le texte du fichier.', 'Décret 2022-1299', 'Ajoutez la nature dans les conditions de paiement ou une note de facture.'); }
+
+    if (/d[’']apr[èe]s les d[ée]bits/.test(lower)) { add('ok', 'Option TVA sur les débits mentionnée', 'La mention figure dans le fichier.', 'Décret 2022-1299'); }
+    else { add('info', 'Option TVA sur les débits non mentionnée', 'À ajouter uniquement si vous avez opté pour le paiement de la TVA d\'après les débits.', 'Décret 2022-1299'); }
+
+    var lineSum = r.lines.reduce(function (a, l) { return a + (l.net || 0); }, 0);
+    if (r.lines.length && r.linesNet !== null) {
+      if (close(lineSum, r.linesNet)) { add('ok', 'Total des lignes cohérent', r.lines.length + ' ligne(s) = ' + eurTxt(r.linesNet), 'BR-CO-10'); }
+      else { add('err', 'Total des lignes incohérent', 'Les lignes donnent ' + eurTxt(lineSum) + ', le total déclaré est ' + eurTxt(r.linesNet) + '.', 'BR-CO-10', 'Vérifiez remises et frais au niveau des lignes.'); }
+    } else if (!r.lines.length) { add('warn', 'Aucune ligne de facture', 'Sans ligne, la facture n\'est pas détaillée.', 'BG-25'); }
+
+    var taxSum = r.taxes.reduce(function (a, t) { return a + (t.amount || 0); }, 0);
+    if (r.taxes.length && r.taxTotal !== null) {
+      if (close(taxSum, r.taxTotal)) { add('ok', 'Montant de TVA cohérent', eurTxt(r.taxTotal), 'BR-CO-14'); }
+      else { add('err', 'Montants de TVA incohérents', 'La somme des lignes de TVA donne ' + eurTxt(taxSum) + ', le champ TVA indique ' + eurTxt(r.taxTotal) + '.', 'BR-CO-14'); }
+    } else if (!r.taxes.length) { add('err', 'Aucune ventilation de TVA', 'La TVA doit être détaillée par catégorie et par taux.', 'BG-23'); }
+
+    r.taxes.forEach(function (t) {
+      if (t.base === null || t.amount === null || t.rate === null) { return; }
+      var exp = Math.round(t.base * t.rate) / 100;
+      if (Math.abs(exp - t.amount) <= 0.03) { add('ok', 'Taux ' + numFmt.format(t.rate) + ' % cohérent', eurTxt(t.base) + ' × ' + numFmt.format(t.rate) + ' % = ' + eurTxt(t.amount), 'BT-117/119'); }
+      else { add('err', 'TVA incohérente avec le taux', numFmt.format(t.rate) + ' % sur ' + eurTxt(t.base) + ' donne ' + eurTxt(exp) + ', déclaré ' + eurTxt(t.amount) + '.', 'BR-CO-17'); }
+    });
+
+    if (close(r.taxIncl, (r.taxExcl || 0) + (r.taxTotal || 0))) { add('ok', 'Total TTC cohérent', eurTxt(r.taxIncl), 'BR-CO-15'); }
+    else if (r.taxIncl !== null && r.taxExcl !== null && r.taxTotal !== null) {
+      add('err', 'Total TTC faux', 'HT ' + eurTxt(r.taxExcl) + ' + TVA ' + eurTxt(r.taxTotal) + ' = ' + eurTxt(r.taxExcl + r.taxTotal) + ', déclaré ' + eurTxt(r.taxIncl) + '.', 'BR-CO-15');
+    } else { add('err', 'Total TTC manquant', 'BT-112 est obligatoire.', 'BR-CO-15'); }
+
+    if (r.payable !== null && close(r.payable, r.taxIncl)) { add('ok', 'Net à payer cohérent', eurTxt(r.payable), 'BT-115'); }
+    else if (r.payable === null) { add('warn', 'Net à payer manquant', 'BT-115 indique le montant à régler.', 'BT-115'); }
+
+    if (r.due && validDate(r.due)) { add('ok', 'Échéance valide', r.due, 'BT-9'); }
+    else if (!r.due) { add('info', 'Pas d\'échéance', 'La date de règlement est une mention obligatoire de la facture ; dans le XML, elle se place dans les conditions de paiement.', 'BT-9'); }
+
+    if (/40\s*€|40 euros|indemnit[ée] forfaitaire/.test(lower)) { add('ok', 'Indemnité de recouvrement mentionnée', 'La mention des 40 € apparaît dans le fichier.', 'Mention'); }
+    else { add('info', 'Indemnité forfaitaire de 40 € non détectée', 'Mention obligatoire pour les professionnels : pénalités de retard et indemnité forfaitaire de 40 €.', 'Mention'); }
+
+    return { r: r, out: out };
+  }
+
+  /* ---------- render ---------- */
+  function render(doc, raw) {
+    var res = check(doc, raw);
+    var r = res.r, out = res.out;
+    var errs = out.filter(function (f) { return f.s === 'err'; }).length;
+    var warns = out.filter(function (f) { return f.s === 'warn'; }).length;
+    var oks = out.filter(function (f) { return f.s === 'ok'; }).length;
+    var infos = out.filter(function (f) { return f.s === 'info'; }).length;
+    var total = errs + warns + oks;
+    var pct = total ? Math.round(oks / total * 100) : 0;
+
+    var card = $('verdictCard');
+    card.className = 'verdict' + (errs ? ' err' : warns ? ' warn' : '');
+    if (errs) {
+      $('verdictTitle').textContent = errs + (errs > 1 ? ' erreurs' : ' erreur') + ' à corriger';
+      $('verdictText').textContent = 'Tant que ces points ne sont pas réglés, la facture risque d\'être rejetée ou renvoyée par le service comptable.' + (warns ? ' ' + warns + ' avertissement(s) en plus.' : '');
+    } else if (warns) {
+      $('verdictTitle').textContent = 'Envoi possible, ' + warns + ' point(s) à vérifier';
+      $('verdictText').textContent = 'Aucune erreur bloquante. Les avertissements portent sur des mentions exigées depuis 2026 ou par votre client.';
+    } else {
+      $('verdictTitle').textContent = 'Tous les contrôles passent';
+      $('verdictText').textContent = 'Mentions, SIREN et totaux sont cohérents. Une validation chez votre plateforme agréée reste la dernière étape.';
+    }
+
+    $('scoreBar').style.width = pct + '%';
+    $('scoreBar').parentNode.className = 'bar' + (pct < 70 ? ' warn' : '');
+    $('scoreNote').textContent = oks + ' / ' + total + ' contrôles réussis · ' + errs + ' erreur(s) · ' + warns + ' avertissement(s)' + (infos ? ' · ' + infos + ' note(s)' : '');
+    $('scorePct').textContent = pct + ' %';
+
+    $('summary').hidden = false;
+    $('fFormat').textContent = r.profile ? r.profile.split('#').pop() : r.syntax;
+    $('fNo').textContent = r.no || '–';
+    $('fDate').textContent = r.date || '–';
+    $('fSeller').textContent = r.seller || '–';
+    $('fBuyer').textContent = r.buyer || '–';
+    $('fNet').textContent = eurTxt(r.taxExcl !== null ? r.taxExcl : r.linesNet);
+    $('fVat').textContent = eurTxt(r.taxTotal);
+    $('fGross').textContent = eurTxt(r.taxIncl);
+
+    var icons = { err: '✕', warn: '!', ok: '✓', info: 'i' };
+    var host = $('findings');
+    host.innerHTML = '';
+    out.sort(function (a, b) {
+      var o = { err: 0, warn: 1, info: 2, ok: 3 };
+      return o[a.s] - o[b.s];
+    }).forEach(function (f) {
+      var d = document.createElement('div');
+      d.className = 'finding ' + f.s;
+      var i = document.createElement('span');
+      i.className = 'i';
+      i.textContent = icons[f.s];
+      var body = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 't';
+      t.textContent = f.t;
+      if (f.br) {
+        var b = document.createElement('span');
+        b.className = 'br';
+        b.textContent = f.br;
+        t.appendChild(b);
+      }
+      body.appendChild(t);
+      if (f.d) {
+        var de = document.createElement('div');
+        de.className = 'd';
+        de.textContent = f.d;
+        body.appendChild(de);
+      }
+      if (f.fix) {
+        var fx = document.createElement('span');
+        fx.className = 'fix';
+        fx.textContent = '→ ' + f.fix;
+        body.appendChild(fx);
+      }
+      d.appendChild(i); d.appendChild(body); host.appendChild(d);
+    });
+  }
+
+  /* ---------- input ---------- */
+  function parseXml(text) {
+    var doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) {
+      var msg = doc.getElementsByTagName('parsererror')[0].textContent || 'XML illisible';
+      return { error: msg.replace(/\s+/g, ' ').slice(0, 200) };
+    }
+    return { doc: doc };
+  }
+  function xmlError(msg) {
+    $('verdictCard').className = 'verdict err';
+    $('verdictTitle').textContent = 'XML illisible';
+    $('verdictText').textContent = msg;
+    $('scoreNote').textContent = 'Aucun contrôle possible';
+    $('scorePct').textContent = '';
+    $('scoreBar').style.width = '0';
+    $('summary').hidden = true;
+    $('findings').innerHTML = '<div class="finding info"><span class="i">i</span><div><div class="t">Le fichier n\'est pas un XML valide</div><div class="d">Causes fréquentes : fichier tronqué, « &amp; » non échappé, ou PDF déposé à la place du XML.</div></div></div>';
+  }
+  function handleText(text) {
+    var p = parseXml(text);
+    if (p.error) { xmlError(p.error); return; }
+    render(p.doc, text);
+  }
+  function readFile(file) {
+    if (!file) { return; }
+    if (file.size > 3 * 1024 * 1024) { xmlError('Fichier de plus de 3 Mo : contrôlez uniquement le XML, pas l\'archive complète.'); return; }
+    $('fileName').textContent = file.name + ' · ' + Math.round(file.size / 1024) + ' Ko';
+    var fr = new FileReader();
+    fr.onload = function () { handleText(String(fr.result)); };
+    fr.onerror = function () { xmlError('Lecture du fichier impossible.'); };
+    fr.readAsText(file, 'UTF-8');
+  }
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { readFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+  $('pick').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function (e) { readFile(e.target.files[0]); });
+  $('pasteCheck').addEventListener('click', function () {
+    var v = $('xmlIn').value.trim();
+    if (!v) { xmlError('Collez d\'abord le XML.'); return; }
+    handleText(v);
+  });
+
+  /* ---------- exemples ---------- */
+  var SAMPLE_OK = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+'<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">\n' +
+'  <rsm:ExchangedDocumentContext>\n' +
+'    <ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:en16931</ram:ID></ram:GuidelineSpecifiedDocumentContextParameter>\n' +
+'  </rsm:ExchangedDocumentContext>\n' +
+'  <rsm:ExchangedDocument>\n' +
+'    <ram:ID>FA-2026-0087</ram:ID>\n' +
+'    <ram:TypeCode>380</ram:TypeCode>\n' +
+'    <ram:IssueDateTime><udt:DateTimeString format="102">20261120</udt:DateTimeString></ram:IssueDateTime>\n' +
+'    <ram:IncludedNote><ram:Content>Prestation de services — développement du site vitrine. Option pour le paiement de la taxe d\'après les débits. Pénalités de retard : 3 fois le taux légal, indemnité forfaitaire de 40 €.</ram:Content></ram:IncludedNote>\n' +
+'  </rsm:ExchangedDocument>\n' +
+'  <rsm:SupplyChainTradeTransaction>\n' +
+'    <ram:IncludedSupplyChainTradeLineItem>\n' +
+'      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>\n' +
+'      <ram:SpecifiedTradeProduct><ram:Name>Développement site vitrine (prestation de services)</ram:Name></ram:SpecifiedTradeProduct>\n' +
+'      <ram:SpecifiedLineTradeAgreement><ram:NetPriceProductTradePrice><ram:ChargeAmount>1500.00</ram:ChargeAmount></ram:NetPriceProductTradePrice></ram:SpecifiedLineTradeAgreement>\n' +
+'      <ram:SpecifiedLineTradeDelivery><ram:BilledQuantity unitCode="C62">1</ram:BilledQuantity></ram:SpecifiedLineTradeDelivery>\n' +
+'      <ram:SpecifiedLineTradeSettlement>\n' +
+'        <ram:ApplicableTradeTax><ram:TypeCode>VAT</ram:TypeCode><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>20.00</ram:RateApplicablePercent></ram:ApplicableTradeTax>\n' +
+'        <ram:SpecifiedTradeSettlementLineMonetarySummation><ram:LineTotalAmount>1500.00</ram:LineTotalAmount></ram:SpecifiedTradeSettlementLineMonetarySummation>\n' +
+'      </ram:SpecifiedLineTradeSettlement>\n' +
+'    </ram:IncludedSupplyChainTradeLineItem>\n' +
+'    <ram:ApplicableHeaderTradeAgreement>\n' +
+'      <ram:BuyerReference>CMD-2026-118</ram:BuyerReference>\n' +
+'      <ram:SellerTradeParty>\n' +
+'        <ram:Name>Atelier Lumen SAS</ram:Name>\n' +
+'        <ram:PostalTradeAddress><ram:PostcodeCode>75011</ram:PostcodeCode><ram:LineOne>14 rue Oberkampf</ram:LineOne><ram:CityName>Paris</ram:CityName><ram:CountryID>FR</ram:CountryID></ram:PostalTradeAddress>\n' +
+'        <ram:URIUniversalCommunication><ram:URIID schemeID="EM">facturation@atelier-lumen.fr</ram:URIID></ram:URIUniversalCommunication>\n' +
+'        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">FR40303265045</ram:ID></ram:SpecifiedTaxRegistration>\n' +
+'        <ram:SpecifiedTaxRegistration><ram:ID schemeID="FC">403032650</ram:ID></ram:SpecifiedTaxRegistration>\n' +
+'        <ram:DefinedTradeContact><ram:PersonName>Camille Roy</ram:PersonName><ram:TelephoneUniversalCommunication><ram:CompleteNumber>+33 1 45 67 89 00</ram:CompleteNumber></ram:TelephoneUniversalCommunication><ram:EmailURIUniversalCommunication><ram:URIID>facturation@atelier-lumen.fr</ram:URIID></ram:EmailURIUniversalCommunication></ram:DefinedTradeContact>\n' +
+'      </ram:SellerTradeParty>\n' +
+'      <ram:BuyerTradeParty>\n' +
+'        <ram:Name>Groupe Verdier SA</ram:Name>\n' +
+'        <ram:PostalTradeAddress><ram:PostcodeCode>69003</ram:PostcodeCode><ram:LineOne>8 quai Saint-Vincent</ram:LineOne><ram:CityName>Lyon</ram:CityName><ram:CountryID>FR</ram:CountryID></ram:PostalTradeAddress>\n' +
+'        <ram:URIUniversalCommunication><ram:URIID schemeID="EM">compta@verdier.fr</ram:URIID></ram:URIUniversalCommunication>\n' +
+'        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">FR12456789123</ram:ID></ram:SpecifiedTaxRegistration>\n' +
+'        <ram:SpecifiedTaxRegistration><ram:ID schemeID="FC">456789123</ram:ID></ram:SpecifiedTaxRegistration>\n' +
+'      </ram:BuyerTradeParty>\n' +
+'    </ram:ApplicableHeaderTradeAgreement>\n' +
+'    <ram:ApplicableHeaderTradeDelivery>\n' +
+'      <ram:ShipToTradeParty><ram:Name>Groupe Verdier SA — site de Lyon</ram:Name><ram:PostalTradeAddress><ram:PostcodeCode>69003</ram:PostcodeCode><ram:LineOne>8 quai Saint-Vincent</ram:LineOne><ram:CityName>Lyon</ram:CityName><ram:CountryID>FR</ram:CountryID></ram:PostalTradeAddress></ram:ShipToTradeParty>\n' +
+'    </ram:ApplicableHeaderTradeDelivery>\n' +
+'    <ram:ApplicableHeaderTradeSettlement>\n' +
+'      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>\n' +
+'      <ram:SpecifiedTradeSettlementPaymentMeans><ram:TypeCode>30</ram:TypeCode><ram:PayeePartyCreditorFinancialAccount><ram:IBANID>FR7630006000011234567890189</ram:IBANID></ram:PayeePartyCreditorFinancialAccount></ram:SpecifiedTradeSettlementPaymentMeans>\n' +
+'      <ram:ApplicableTradeTax><ram:CalculatedAmount>300.00</ram:CalculatedAmount><ram:TypeCode>VAT</ram:TypeCode><ram:BasisAmount>1500.00</ram:BasisAmount><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>20.00</ram:RateApplicablePercent></ram:ApplicableTradeTax>\n' +
+'      <ram:SpecifiedTradePaymentTerms><ram:Description>Paiement à 30 jours date de facture.</ram:Description><ram:DueDateDateTime><udt:DateTimeString format="102">20261220</udt:DateTimeString></ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>\n' +
+'      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>\n' +
+'        <ram:LineTotalAmount>1500.00</ram:LineTotalAmount>\n' +
+'        <ram:TaxBasisTotalAmount>1500.00</ram:TaxBasisTotalAmount>\n' +
+'        <ram:TaxTotalAmount currencyID="EUR">300.00</ram:TaxTotalAmount>\n' +
+'        <ram:GrandTotalAmount>1800.00</ram:GrandTotalAmount>\n' +
+'        <ram:DuePayableAmount>1800.00</ram:DuePayableAmount>\n' +
+'      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>\n' +
+'    </ram:ApplicableHeaderTradeSettlement>\n' +
+'  </rsm:SupplyChainTradeTransaction>\n' +
+'</rsm:CrossIndustryInvoice>';
+
+  var SAMPLE_BAD = SAMPLE_OK
+    .replace('urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:en16931', 'urn:factur-x.eu:1p0:minimum')
+    .replace('<ram:TypeCode>380</ram:TypeCode>', '<ram:TypeCode>380</ram:TypeCode>')
+    .replace('<ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>', '<ram:InvoiceCurrencyCode>CHF</ram:InvoiceCurrencyCode>')
+    .replace(/<ram:IncludedNote>.*?<\/ram:IncludedNote>\n/, '')
+    .replace('<ram:SpecifiedTaxRegistration><ram:ID schemeID="FC">456789123</ram:ID></ram:SpecifiedTaxRegistration>\n', '')
+    .replace('<ram:CalculatedAmount>300.00</ram:CalculatedAmount>', '<ram:CalculatedAmount>250.00</ram:CalculatedAmount>')
+    .replace('<ram:TaxTotalAmount currencyID="EUR">300.00</ram:TaxTotalAmount>', '<ram:TaxTotalAmount currencyID="EUR">250.00</ram:TaxTotalAmount>')
+    .replace('<ram:GrandTotalAmount>1800.00</ram:GrandTotalAmount>', '<ram:GrandTotalAmount>1700.00</ram:GrandTotalAmount>');
+
+  function loadSample(xml, label) {
+    $('xmlIn').value = xml;
+    $('fileName').textContent = label;
+    handleText(xml);
+  }
+  $('demoOk').addEventListener('click', function () { loadSample(SAMPLE_OK, 'Exemple : Factur-X conforme'); });
+  $('demoBad').addEventListener('click', function () { loadSample(SAMPLE_BAD, 'Exemple : facture avec erreurs'); });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('sample') === 'bad') { loadSample(SAMPLE_BAD, 'Exemple : facture avec erreurs'); }
+  else if (q.get('sample') === 'ok') { loadSample(SAMPLE_OK, 'Exemple : Factur-X conforme'); }
+
+  window.__fxcheck = { extract: extract, check: check, parse: parseXml };
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="fr" data-report-target="#checkResult" data-cta-href="https://jwrkh0943-ctrl.github.io/fr-calc/" data-cta-label="Voir les calculateurs" data-cta-note="Gratuit, sans inscription"></script>
+</body>
+</html>
