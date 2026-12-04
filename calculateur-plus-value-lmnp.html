@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fr" data-site="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LMNP : réintégration des amortissements à la revente — calculateur de plus-value 2026</title>
+<meta name="description" content="Depuis le 15 février 2025, les amortissements déduits en LMNP au réel s'ajoutent à la plus-value de revente. Calculez l'impôt avant et après la réforme, la surtaxe et ce que chaque euro d'amortissement vous coûte. Gratuit, sans inscription.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/fr-calc/calculateur-plus-value-lmnp.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#1c3f94">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chiffre Lab">
+<meta property="og:title" content="LMNP : ce que les amortissements coûtent à la revente">
+<meta property="og:description" content="Prix d'achat, prix de vente, amortissements déduits : l'impôt de cession avant et après la réforme du 15 février 2025, surtaxe comprise.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/fr-calc/calculateur-plus-value-lmnp.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3f94'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .statut{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card-2);margin:0 0 14px}
+  .statut .st-label{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .statut .st-main{font-size:clamp(18px,2.4vw,22px);font-weight:820;letter-spacing:-.02em;margin-top:3px;line-height:1.25}
+  .statut .st-sub{font-size:13px;color:var(--sub);margin-top:5px;line-height:1.5}
+  .statut.ok{background:#eaf7f0;border-color:#c3e7d5}
+  .statut.ok .st-main{color:#0b7a4b}
+  .statut.warn{background:#fdf3e2;border-color:#f0dcb8}
+  .statut.warn .st-main{color:#a15c00}
+  .statut.err{background:#fdecee;border-color:#f6ccd3}
+  .statut.err .st-main{color:#c8102e}
+  .cmp-tbl td.diff{background:#fdf3e2}
+  .cmp-tbl tr.total td.diff{background:#fbe8c9;font-weight:850}
+  .bars{margin:6px 0 2px}
+  .bars .row{margin-bottom:12px}
+  .bars .lbl{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--sub);font-weight:650;margin-bottom:4px}
+  .bars .lbl b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .bars .bar{height:18px;margin-top:0}
+  .bars .bar > i{background:#8f9db1}
+  .bars .bar.hi > i{background:var(--accent)}
+  .tiny{font-size:11.8px;color:var(--sub);line-height:1.5}
+  .tline{list-style:none;margin:0;padding:0}
+  .tline li{position:relative;padding:0 0 16px 26px;border-left:2px solid var(--line);margin-left:6px}
+  .tline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .tline li:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+  .tline li.done:before{background:var(--brand)}
+  .tline b{display:block;font-size:13.6px}
+  .tline span{display:block;font-size:12.6px;color:var(--sub);line-height:1.5;margin-top:2px}
+  .yes-no{list-style:none;margin:0;padding:0}
+  .yes-no li{display:flex;gap:9px;font-size:13.6px;line-height:1.5;color:var(--ink-2);padding:6px 0;border-bottom:1px solid var(--line)}
+  .yes-no li:last-child{border-bottom:0}
+  .yes-no .mk{flex:0 0 auto;font-weight:800;width:18px}
+  .yes-no .mk.y{color:var(--good)}
+  .yes-no .mk.n{color:var(--accent)}
+  .legal{font-size:11.5px;color:var(--sub);line-height:1.6;margin-top:10px}
+  .answer .big .suffix{display:block;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em;margin-top:4px}
+  .tbl-wrap .srctbl.fit{min-width:0}
+  .srctbl.fit td:last-child{font-variant-numeric:tabular-nums}
+  @media(max-width:560px){.srctbl.fit th,.srctbl.fit td{padding:7px 6px;font-size:12px}}
+  @media(max-width:560px){.cmp-tbl{font-size:12.5px}.cmp-tbl th,.cmp-tbl td{padding:7px 4px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de plus-value LMNP avec réintégration des amortissements",
+  "url":"https://jwrkh0943-ctrl.github.io/fr-calc/calculateur-plus-value-lmnp.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Tout navigateur",
+  "browserRequirements":"JavaScript requis",
+  "inLanguage":"fr-FR",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Calcule l'impôt sur la plus-value de revente d'un bien loué en meublé non professionnel, avant et après la réintégration des amortissements prévue par la loi de finances pour 2025 (CGI art. 150 VB, III).",
+  "featureList":["Plus-value brute avec et sans réintégration des amortissements","Abattements pour durée de détention 19 % et 17,2 %","Surtaxe sur les plus-values élevées (art. 1609 nonies G)","Exceptions des résidences services","Estimation des amortissements réintégrables (plafond de l'article 39 C)","Comparaison avant / après la réforme du 15 février 2025"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Chiffre Lab","item":"https://jwrkh0943-ctrl.github.io/fr-calc/"},
+    {"@type":"ListItem","position":2,"name":"Plus-value LMNP et amortissements","item":"https://jwrkh0943-ctrl.github.io/fr-calc/calculateur-plus-value-lmnp.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Depuis quand les amortissements sont-ils repris dans la plus-value ?","acceptedAnswer":{"@type":"Answer","text":"Depuis les cessions réalisées à compter du 15 février 2025, lendemain de la promulgation de la loi de finances pour 2025 (loi n° 2025-127 du 14 février 2025, article 84, qui crée le III de l'article 150 VB du CGI). Les ventes signées avant cette date restent sous l'ancien régime."}},
+    {"@type":"Question","name":"Les amortissements déduits avant 2025 sont-ils aussi repris ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Une réponse ministérielle publiée le 24 mars 2026 (question écrite n° 10097) confirme que tous les amortissements admis en déduction au titre de l'article 39 C pendant la période de location sont pris en compte, quelle que soit la date de mise en location. Seuls les amortissements effectivement déduits comptent : ceux reportés et jamais déduits ne sont pas repris."}},
+    {"@type":"Question","name":"Quels amortissements ne sont pas réintégrés ?","acceptedAnswer":{"@type":"Answer","text":"Quatre familles restent en dehors : le mobilier, qui n'est pas un élément de l'immeuble ; les amortissements de travaux de construction, reconstruction, agrandissement ou amélioration déjà retenus comme travaux au prix d'acquisition ; les amortissements reportés et non déduits faute de résultat locatif suffisant ; et le terrain, qui n'est jamais amortissable."}},
+    {"@type":"Question","name":"Un bien en résidence services est-il concerné ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le III de l'article 150 VB exclut trois ensembles : les résidences destinées à l'accueil exclusif des étudiants, des moins de 30 ans en formation ou en alternance et des plus de 65 ans (articles L. 631-12 et L. 631-13 du CCH) ; les établissements et résidences avec services pour personnes âgées ou handicapées, y compris l'accueil familial salarié ; et les établissements de soins de longue durée. Un meublé de tourisme ou une résidence d'affaires ne bénéficie pas de cette exclusion."}},
+    {"@type":"Question","name":"Et si j'étais au micro-BIC ?","acceptedAnswer":{"@type":"Answer","text":"Le micro-BIC n'ouvre droit à aucun amortissement : il n'y a donc rien à réintégrer. Si vous avez alterné entre micro-BIC et régime réel, les amortissements déduits pendant les seules années au réel restent à reprendre."}},
+    {"@type":"Question","name":"La réintégration peut-elle déclencher la surtaxe ?","acceptedAnswer":{"@type":"Answer","text":"Oui, et c'est son effet le plus coûteux. La surtaxe de l'article 1609 nonies G s'applique dès que la plus-value imposable après abattement pour durée de détention dépasse 50 000 €, avec des taux de 2 % à 6 % appliqués à la totalité de cette plus-value. Une plus-value qui passait sous le seuil peut le franchir du seul fait des amortissements repris."}},
+    {"@type":"Question","name":"Vaut-il mieux vendre avant 22 ans ou attendre ?","acceptedAnswer":{"@type":"Answer","text":"L'abattement pour durée de détention continue de s'appliquer à la plus-value augmentée par la réintégration : 6 % par an de la 6e à la 21e année, 4 % la 22e, exonération d'impôt sur le revenu à 22 ans et de prélèvements sociaux à 30 ans. Attendre réduit donc l'effet de la réintégration, mais chaque année de location ajoute aussi des amortissements au montant repris."}},
+    {"@type":"Question","name":"Un loueur en meublé professionnel est-il logé à la même enseigne ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le LMP relève des plus-values professionnelles : le prix de revient est diminué des amortissements, mais le régime, les taux et les exonérations diffèrent, notamment en cas de départ à la retraite. Ce calculateur traite le LMNP et la location nue amortie au titre du nouveau statut du bailleur privé."}},
+    {"@type":"Question","name":"Le nouveau statut du bailleur privé est-il aussi concerné ?","acceptedAnswer":{"@type":"Answer","text":"Oui depuis le 21 février 2026. L'article 47 de la loi de finances pour 2026 (loi n° 2026-103 du 19 février 2026) étend le III de l'article 150 VB aux amortissements déduits au titre des i et j du 1° du I de l'article 31 du CGI, c'est-à-dire aux logements nus amortis sous le statut du bailleur privé. Le mécanisme est identique : le prix d'acquisition est minoré des amortissements déduits."}},
+    {"@type":"Question","name":"Ce calculateur remplace-t-il la déclaration 2048-IMM ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il donne une estimation fiable pour décider d'une vente et anticiper l'impôt. La déclaration réelle est établie sur le formulaire 2048-IMM à partir de votre tableau d'amortissement et de vos justificatifs ; un notaire ou un expert-comptable reste la référence pour l'acte."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Chiffre Lab</span></a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="calculateur-auto-entrepreneur.html">Micro-entreprise</a>
+      <a href="calculateur-tjm-freelance.html">TJM</a>
+      <a href="calculateur-plus-value-lmnp.html" aria-current="page">LMNP</a>
+      <a href="dpe-renovation-roi.html">DPE</a>
+      <a href="factur-x-checker.html">Factur-X</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/">Autres outils</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>LMNP au réel · revente · chiffres 2026</span>
+    <h1>Vos amortissements vous ont fait économiser 47 % : la revente vous en <span class="hl">reprend</span> une partie.</h1>
+    <p class="lede">
+      Depuis le 15 février 2025, les amortissements déduits en meublé non professionnel au régime réel ne disparaissent plus à la vente :
+      ils minorent le prix d'acquisition, donc augmentent la plus-value. Ce calculateur chiffre l'impôt dans les deux mondes —
+      avant et après la réforme — et vous dit ce que chaque euro d'amortissement coûte réellement, surtaxe comprise.
+    </p>
+    <div class="hero-meta">
+      <span>Loi n° 2025-127 · art. 84 · CGI 150 VB III</span>
+      <span>19 % + 17,2 % · surtaxe dès 50 000 €</span>
+      <span>100 % dans votre navigateur</span>
+    </div>
+  </section>
+
+  <div class="answer" aria-live="polite">
+    <div class="big"><small id="q-label">Appartement 200 000 €, revendu 320 000 € après 13 ans</small><span id="q-value">—</span><span class="suffix">d'impôt en plus</span></div>
+    <div class="txt" id="q-text">—</div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>1. Le bien, l'achat, la revente</h2>
+    <p class="sub">Tout se recalcule à la frappe. Les montants sont en euros, les années en années révolues.</p>
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" onsubmit="return false">
+        <h3>Acquisition</h3>
+        <div class="field">
+          <label for="prix">Prix d'achat <span class="hint">acte notarié, hors frais</span></label>
+          <div class="input-row">
+            <input id="prix" type="number" min="0" max="20000000" step="1000" value="200000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="anneeAchat">Année d'acquisition</label>
+          <div class="input-row">
+            <input id="anneeAchat" type="number" min="1950" max="2026" step="1" value="2013" inputmode="numeric">
+            <span class="unit">année</span>
+          </div>
+          <p class="field-note">La durée de détention se compte en périodes de douze mois : une année entamée ne compte pas.</p>
+        </div>
+        <div class="field">
+          <label for="fraisMode">Frais d'acquisition</label>
+          <div class="input-row">
+            <select id="fraisMode">
+              <option value="forfait" selected>Forfait 7,5 % du prix</option>
+              <option value="reel">Frais réels sur justificatifs</option>
+              <option value="aucun">Aucun (donation, succession)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="fraisReelWrap" hidden>
+          <label for="fraisReel">Montant des frais réels</label>
+          <div class="input-row">
+            <input id="fraisReel" type="number" min="0" max="2000000" step="500" value="15000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="travauxMode">Travaux ajoutés au prix</label>
+          <div class="input-row">
+            <select id="travauxMode">
+              <option value="forfait" selected>Majoration forfaitaire de 15 %</option>
+              <option value="reel">Travaux réels sur justificatifs</option>
+              <option value="aucun">Aucun</option>
+            </select>
+          </div>
+          <p class="field-note">La majoration de 15 % suppose une détention de plus de cinq ans et l'absence de justificatifs.
+          <p class="field-note">Si vous avez déduit des travaux en charges ou en amortissement, ne les ajoutez pas ici : leur amortissement figure déjà dans le montant réintégré.</p>
+        </div>
+        <div class="field" id="travauxReelWrap" hidden>
+          <label for="travauxReel">Montant des travaux réels</label>
+          <div class="input-row">
+            <input id="travauxReel" type="number" min="0" max="5000000" step="1000" value="20000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px">Revente</h3>
+        <div class="field">
+          <label for="vente">Prix de vente</label>
+          <div class="input-row">
+            <input id="vente" type="number" min="0" max="30000000" step="1000" value="320000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fraisVente">Frais de vente <span class="hint">diagnostics, agence, notaire</span></label>
+          <div class="input-row">
+            <input id="fraisVente" type="number" min="0" max="2000000" step="500" value="8000" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <p class="field-note">Seuls les frais réellement supportés et justifiés se déduisent du prix de cession.</p>
+        </div>
+        <div class="field">
+          <label for="anneeVente">Année de cession</label>
+          <div class="input-row">
+            <input id="anneeVente" type="number" min="1951" max="2035" step="1" value="2026" inputmode="numeric">
+            <span class="unit">année</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px">Location meublée</h3>
+        <div class="field">
+          <label for="statut">Situation à la vente</label>
+          <div class="input-row">
+            <select id="statut">
+              <option value="reel" selected>LMNP au réel — depuis le 15/02/2025</option>
+              <option value="avant">Cession avant le 15 février 2025</option>
+              <option value="exception">Résidence services (exclusion)</option>
+              <option value="micro">Micro-BIC — sans amortissement</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="amort">Amortissements déduits cumulés <span class="hint">hors mobilier</span></label>
+          <div class="input-row">
+            <input id="amort" type="number" min="0" max="20000000" step="100" value="69333" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="amort" data-val="0">Aucun</button>
+            <button type="button" class="chip" data-set="amort" data-val="30000">30 000 €</button>
+            <button type="button" class="chip" data-set="amort" data-val="69333">69 333 €</button>
+            <button type="button" class="chip" data-set="amort" data-val="120000">120 000 €</button>
+          </div>
+          <p class="field-note">Montant effectivement admis en déduction, d'après vos déclarations et votre tableau d'amortissement — pas la dotation comptable. Le module du dessous peut l'estimer.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reset">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div class="rh-label" id="r-label">Supplément d'impôt dû à la réintégration</div>
+            <div class="rh-value num" id="r-sup" aria-live="polite">—</div>
+            <div class="rh-sub" id="r-sub">—</div>
+            <span class="rh-pill" id="r-pill">—</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>Plus-value brute retenue</dt><dd id="k-pv">—</dd></li>
+              <li class="kpi"><dt>Amortissements réintégrés</dt><dd id="k-amort">—</dd></li>
+              <li class="kpi"><dt>Plus-value imposable à 19 %</dt><dd id="k-pvimpo">—</dd></li>
+              <li class="kpi"><dt>Impôt sur le revenu 19 %</dt><dd id="k-ir">—</dd></li>
+              <li class="kpi"><dt>Prélèvements sociaux 17,2 %</dt><dd id="k-ps">—</dd></li>
+              <li class="kpi"><dt>Surtaxe 1609 nonies G</dt><dd id="k-sur">—</dd></li>
+            </ul>
+            <div class="callout" id="callout">
+              <span class="ci" aria-hidden="true">💡</span>
+              <div id="callout-text">Renseignez le prix d'achat, le prix de vente et vos amortissements.</div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span>Estimation, pas un conseil fiscal.</span>
+            <span id="foot-det">Durée retenue : —</span>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:10px">Le résultat suppose que tout l'impôt est dû en France par un particulier résident : 19 % d'impôt sur le revenu et 17,2 % de prélèvements sociaux, après abattement pour durée de détention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Le calcul, ligne par ligne — avant et après la réforme</h2>
+    <p class="sub">La colonne de gauche est l'ancien monde (vente avant le 15 février 2025), celle de droite le régime en vigueur. La différence est le coût réel de la réforme pour ce bien.</p>
+
+    <div class="card" style="padding:18px 20px;margin-bottom:16px">
+      <div class="statut" id="statut-box">
+        <span class="st-label">Régime applicable</span>
+        <div class="st-main" id="st-main">—</div>
+        <div class="st-sub" id="st-sub">—</div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="row">
+          <div class="lbl"><span>Sans réintégration (ancien régime)</span><b id="b-old-lbl">—</b></div>
+          <div class="bar"><i id="b-old" style="width:0%"></i></div>
+        </div>
+        <div class="row" style="margin-bottom:0">
+          <div class="lbl"><span>Avec réintégration (depuis le 15 février 2025)</span><b id="b-new-lbl">—</b></div>
+          <div class="bar hi"><i id="b-new" style="width:0%"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tbl-wrap" style="border:0;border-radius:0;margin:0">
+        <table class="result-tbl cmp-tbl" style="margin:0">
+          <thead>
+            <tr>
+              <th scope="col">Ligne</th>
+              <th scope="col" class="r">Sans réintégration</th>
+              <th scope="col" class="r">Avec réintégration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Prix de cession<small id="c-vente-sub"></small></td><td class="r" id="c-vente">—</td><td class="r" id="c-vente2">—</td></tr>
+            <tr><td>Frais de vente<small>justifiés, déduits du prix</small></td><td class="r" id="c-fv">—</td><td class="r" id="c-fv2">—</td></tr>
+            <tr><td>Prix d'acquisition<small id="c-pa-sub"></small></td><td class="r" id="c-pa">—</td><td class="r" id="c-pa2">—</td></tr>
+            <tr><td>Amortissements réintégrés<small>art. 150 VB, III du CGI</small></td><td class="r">—</td><td class="r diff" id="c-amort">—</td></tr>
+            <tr><td>Prix d'acquisition retenu<small>prix + frais + travaux − amortissements</small></td><td class="r" id="c-net">—</td><td class="r diff" id="c-net2">—</td></tr>
+            <tr class="total"><td>Plus-value brute<small id="c-pvb-sub"></small></td><td class="r" id="c-pvb">—</td><td class="r diff" id="c-pvb2">—</td></tr>
+            <tr><td>Abattement pour durée de détention<small id="c-abir-sub">impôt sur le revenu</small></td><td class="r" id="c-abir">—</td><td class="r" id="c-abir2">—</td></tr>
+            <tr><td>Plus-value imposable à 19 %</td><td class="r" id="c-pvir">—</td><td class="r" id="c-pvir2">—</td></tr>
+            <tr><td>Impôt sur le revenu <small>19 %</small></td><td class="r" id="c-ir">—</td><td class="r" id="c-ir2">—</td></tr>
+            <tr><td>Abattement pour prélèvements sociaux<small id="c-abps-sub">1,65 % / 1,60 % / 9 %</small></td><td class="r" id="c-abps">—</td><td class="r" id="c-abps2">—</td></tr>
+            <tr><td>Base des prélèvements sociaux</td><td class="r" id="c-pvps">—</td><td class="r" id="c-pvps2">—</td></tr>
+            <tr><td>Prélèvements sociaux <small>17,2 %</small></td><td class="r" id="c-ps">—</td><td class="r" id="c-ps2">—</td></tr>
+            <tr><td>Surtaxe sur les plus-values élevées<small id="c-sur-sub">au-delà de 50 000 € imposables</small></td><td class="r" id="c-sur">—</td><td class="r" id="c-sur2">—</td></tr>
+            <tr class="total"><td>Total de l'impôt<small id="c-tot-sub">IR + PS + surtaxe</small></td><td class="r" id="c-tot">—</td><td class="r diff" id="c-tot2">—</td></tr>
+            <tr><td>Taux effectif sur la plus-value brute</td><td class="r" id="c-te">—</td><td class="r" id="c-te2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-foot">
+        <span id="c-foot-left">Colonne droite = régime depuis le 15 février 2025.</span>
+        <span id="c-foot-right">—</span>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:10px">Une plus-value brute négative est une moins-value : elle n'est pas imposable et ne se reporte pas sur un autre bien pour un particulier.</p>
+  </section>
+
+  <section class="section">
+    <h2>3. Estimer les amortissements réintégrables</h2>
+    <p class="sub">Le montant à retenir est celui qui a été <b>effectivement déduit</b>. L'amortissement ne peut pas créer de déficit : chaque année, il est plafonné au résultat des locations (article 39 C du CGI). L'excédent est reportable, mais tant qu'il n'est pas absorbé, il n'est pas repris.</p>
+    <div class="calc-wrap" style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)">
+      <div class="card calc-card" style="position:static">
+        <div class="field">
+          <label for="e-prix">Prix d'acquisition <span class="hint">net de frais</span></label>
+          <div class="input-row"><input id="e-prix" type="number" min="0" max="20000000" step="1000" value="200000" inputmode="decimal"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label for="e-part">Part amortissable <span class="hint">hors terrain</span></label>
+          <div class="input-row"><input id="e-part" type="number" min="40" max="100" step="1" value="80" inputmode="decimal"><span class="unit">%</span></div>
+          <p class="field-note">Le terrain n'est jamais amortissable. Dans un acte, la part du bâti tourne souvent autour de 80 à 85 % pour un appartement ancien.</p>
+        </div>
+        <div class="field">
+          <label for="e-duree">Durée d'amortissement</label>
+          <div class="input-row">
+            <select id="e-duree">
+              <option value="20">20 ans (composants rénovés)</option>
+              <option value="25">25 ans (immeuble récent)</option>
+              <option value="30" selected>30 ans (immeuble ancien)</option>
+              <option value="35">35 ans</option>
+              <option value="40">40 ans</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="e-annees">Années de location meublée au réel</label>
+          <div class="input-row"><input id="e-annees" type="number" min="0" max="60" step="1" value="13" inputmode="numeric"><span class="unit">ans</span></div>
+        </div>
+        <div class="field">
+          <label for="e-loyer">Loyers annuels</label>
+          <div class="input-row"><input id="e-loyer" type="number" min="0" max="2000000" step="100" value="10800" inputmode="decimal"><span class="unit">€ / an</span></div>
+        </div>
+        <div class="field">
+          <label for="e-charges">Charges annuelles hors amortissement</label>
+          <div class="input-row"><input id="e-charges" type="number" min="0" max="2000000" step="100" value="2400" inputmode="decimal"><span class="unit">€ / an</span></div>
+          <p class="field-note">Taxe foncière, assurance, copropriété, gestion, intérêts : tout ce qui se déduit avant l'amortissement.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-sm" id="e-use">Utiliser ce montant</button>
+        </div>
+      </div>
+      <div class="card" style="position:static;padding:18px 20px">
+        <ul class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <li class="kpi"><dt>Dotation annuelle</dt><dd id="e-dotation">—</dd></li>
+          <li class="kpi"><dt>Plafond annuel du 39 C</dt><dd id="e-plafond">—</dd></li>
+          <li class="kpi"><dt>Amortissement retenu par an</dt><dd id="e-retenu">—</dd></li>
+          <li class="kpi"><dt>Cumul réintégrable estimé</dt><dd id="e-cumul">—</dd></li>
+        </ul>
+        <table class="result-tbl" style="margin-top:14px">
+          <thead><tr><th scope="col">Lecture</th><th scope="col" class="r">Montant</th></tr></thead>
+          <tbody>
+            <tr><td>Base amortissable<small id="e-base-sub">prix × part amortissable</small></td><td class="r" id="e-base">—</td></tr>
+            <tr><td>Dotation théorique cumulée<small>dotation × années de location</small></td><td class="r" id="e-theorique">—</td></tr>
+            <tr><td>Plafond cumulé sur la période<small>loyers − charges, année par année</small></td><td class="r" id="e-plafondcum">—</td></tr>
+            <tr class="total"><td>Amortissements présumés déduits</td><td class="r" id="e-cumul2">—</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" id="e-callout">
+          <span class="ci" aria-hidden="true">🧮</span>
+          <div id="e-text">Ajustez la part amortissable et la durée pour coller à votre tableau d'amortissement.</div>
+        </div>
+        <p class="tiny">Estimation destinée à défaut de tableau d'amortissement. Le montant exact figure sur vos déclarations 2031 et 2042-C-PRO ; c'est lui qui fait foi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. Ce qui est repris, ce qui ne l'est pas</h2>
+    <div class="calc-wrap" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <article class="card" style="position:static;padding:18px 20px">
+        <h3 style="font-size:17px;margin-bottom:8px">Repris dans la plus-value</h3>
+        <ul class="yes-no">
+          <li><span class="mk y">✓</span><span>Les amortissements de l'immeuble et de ses composants admis en déduction au titre de l'article 39 C.</span></li>
+          <li><span class="mk y">✓</span><span>Ceux déduits avant 2025, dès lors que la cession intervient depuis le 15 février 2025.</span></li>
+          <li><span class="mk y">✓</span><span>Ceux d'un bien ancien comme d'un bien neuf, loué meublé au régime réel.</span></li>
+          <li><span class="mk y">✓</span><span>Les amortissements d'un logement nu amorti sous le statut du bailleur privé, depuis le 21 février 2026.</span></li>
+        </ul>
+      </article>
+      <article class="card" style="position:static;padding:18px 20px">
+        <h3 style="font-size:17px;margin-bottom:8px">Hors réintégration</h3>
+        <ul class="yes-no">
+          <li><span class="mk n">✕</span><span>Le mobilier : il n'est pas un élément de l'immeuble cédé.</span></li>
+          <li><span class="mk n">✕</span><span>Les amortissements de travaux déjà retenus comme travaux au prix d'acquisition — ces travaux ne peuvent pas non plus majorer le prix.</span></li>
+          <li><span class="mk n">✕</span><span>Les amortissements reportés et jamais déduits, faute de résultat locatif suffisant.</span></li>
+          <li><span class="mk n">✕</span><span>Le terrain, qui n'est jamais amortissable.</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="card" style="padding:18px 20px;margin-top:16px">
+      <h3 style="font-size:17px;margin-bottom:8px">Les six exclusions de résidences (art. 150 VB, III)</h3>
+      <p style="font-size:13.6px;color:var(--ink-2);line-height:1.6;margin-bottom:8px">Le texte vise nommément six situations : un bien qui s'y rattache échappe à la réintégration, même loué meublé au réel.</p>
+      <ol style="font-size:13.6px;color:var(--ink-2);padding-left:20px;line-height:1.65">
+        <li>Résidence destinée à l'accueil exclusif des étudiants, des moins de 30 ans en formation, en stage ou en alternance, et des plus de 65 ans (art. L. 631-12 et L. 631-13 du CCH).</li>
+        <li>Établissement ou résidence avec services pour personnes âgées ou handicapées, avec agrément ou autorisation d'aide à domicile.</li>
+        <li>Ensemble de logements affectés à l'accueil familial salarié de personnes âgées ou handicapées, géré par un groupement de coopération sociale ou médico-sociale.</li>
+        <li>Établissement délivrant des soins de longue durée, avec hébergement pour des personnes sans autonomie de vie.</li>
+        <li>Établissement médico-social accueillant des personnes handicapées ou atteintes de pathologies chroniques, avec accompagnement médico-social.</li>
+        <li>Logement situé dans l'une de ces structures, y compris un foyer d'accueil médicalisé.</li>
+      </ol>
+      <p class="tiny" style="margin-top:8px">Un meublé de tourisme, une chambre d'hôtes ou une résidence d'affaires ne figurent pas dans cette liste : l'exclusion ne leur est pas ouverte.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5. Le calendrier de la réforme</h2>
+    <div class="calc-wrap" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <article class="card" style="position:static;padding:18px 20px">
+        <ul class="tline">
+          <li class="done"><b>14 février 2025 — la loi</b><span>Loi de finances pour 2025 n° 2025-127, article 84 : un III est ajouté à l'article 150 VB du CGI.</span></li>
+          <li class="done"><b>15 février 2025 — les cessions</b><span>Le texte s'applique aux ventes réalisées à compter du lendemain de la promulgation. Les actes antérieurs restent sous l'ancien régime.</span></li>
+          <li class="done"><b>20 février 2026 — le bailleur privé</b><span>Loi de finances pour 2026 n° 2026-103, article 47 : la minoration vise aussi les amortissements des i et j du 1° du I de l'article 31, en vigueur depuis le 21 février 2026.</span></li>
+          <li><b>24 mars 2026 — la confirmation</b><span>Réponse ministérielle à la question écrite n° 10097 : tous les amortissements déduits pendant la location sont repris, quelle que soit la date de mise en location.</span></li>
+        </ul>
+      </article>
+      <article class="card" style="position:static;padding:18px 20px">
+        <h3 style="font-size:17px;margin-bottom:8px">Pourquoi cette réforme ?</h3>
+        <p style="font-size:13.8px;color:var(--ink-2);line-height:1.65;margin-bottom:10px">
+          Le LMNP au réel déduit des amortissements de ses loyers, mais ces amortissements n'étaient jamais repris à la vente : l'avantage était définitif,
+          contrairement à celui du loueur en meublé professionnel. La loi de finances pour 2025 aligne les deux : l'amortissement redevient une charge temporaire,
+          qui minore le prix d'acquisition au moment de la cession.
+        </p>
+        <p style="font-size:13.8px;color:var(--ink-2);line-height:1.65;margin-bottom:10px">
+          L'arbitrage se lit en deux temps. Chaque euro amorti a économisé votre taux marginal plus les prélèvements sociaux — 47,2 % à 30 %, 58,2 % à 41 %.
+          Sa réintégration coûte au plus 36,2 % avant abattement, et moins si vous détenez le bien depuis longtemps.
+        </p>
+        <p class="tiny">Le calcul ne dit pas qu'il faut renoncer au réel : il dit à partir de quel horizon de revente l'avantage demeure.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>6. Les barèmes appliqués</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tbl-wrap" style="border:0;border-radius:0;margin:0">
+        <table class="srctbl fit" style="margin:0;border:0">
+          <thead><tr><th>Durée de détention</th><th>Abattement IR (19 %)</th><th>Abattement prélèvements sociaux (17,2 %)</th></tr></thead>
+          <tbody>
+            <tr><td>5 ans ou moins</td><td>0 %</td><td>0 %</td></tr>
+            <tr><td>6 à 21 ans</td><td>6 % par an</td><td>1,65 % par an</td></tr>
+            <tr><td>22 ans</td><td>4 % (total 100 %)</td><td>1,60 % (total 28 %)</td></tr>
+            <tr><td>23 à 30 ans</td><td>100 % — exonéré</td><td>9 % par an</td></tr>
+            <tr><td>Plus de 30 ans</td><td>100 %</td><td>100 % — exonéré</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:16px 20px">
+        <p class="tiny" style="margin-bottom:12px">L'abattement s'applique à la plus-value brute <b>après</b> réintégration des amortissements. Il ne réduit donc pas l'assiette du supplément, seulement son taux effectif.</p>
+        <div class="tbl-wrap" style="margin-top:0">
+          <table class="srctbl fit">
+            <thead><tr><th>Plus-value imposable (après abattement)</th><th>Montant de la surtaxe</th></tr></thead>
+            <tbody>
+              <tr><td>50 000 € ou moins</td><td>0</td></tr>
+              <tr><td>50 001 à 60 000 €</td><td>2 % PV − (60 000 − PV) × 1/20</td></tr>
+              <tr><td>60 001 à 100 000 €</td><td>2 % PV</td></tr>
+              <tr><td>100 001 à 110 000 €</td><td>3 % PV − (110 000 − PV) × 1/10</td></tr>
+              <tr><td>110 001 à 150 000 €</td><td>3 % PV</td></tr>
+              <tr><td>150 001 à 160 000 €</td><td>4 % PV − (160 000 − PV) × 15/100</td></tr>
+              <tr><td>160 001 à 200 000 €</td><td>4 % PV</td></tr>
+              <tr><td>200 001 à 210 000 €</td><td>5 % PV − (210 000 − PV) × 20/100</td></tr>
+              <tr><td>210 001 à 250 000 €</td><td>5 % PV</td></tr>
+              <tr><td>250 001 à 260 000 €</td><td>6 % PV − (260 000 − PV) × 25/100</td></tr>
+              <tr><td>Plus de 260 000 €</td><td>6 % PV</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:10px">Barème de l'article 1609 nonies G du CGI, applicable aux cessions depuis le 1<sup>er</sup> janvier 2024 (loi n° 2023-1322 du 29 décembre 2023, article 9). Le taux s'applique à la totalité de la plus-value imposable, dès le premier euro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details open>
+        <summary>Depuis quand les amortissements sont-ils repris dans la plus-value ?</summary>
+        <p>Depuis les cessions réalisées à compter du 15 février 2025, lendemain de la promulgation de la loi de finances pour 2025 (loi n° 2025-127 du 14 février 2025, article 84, qui crée le III de l'article 150 VB du CGI). Les ventes signées avant cette date restent sous l'ancien régime.</p>
+      </details>
+      <details>
+        <summary>Les amortissements déduits avant 2025 sont-ils aussi repris ?</summary>
+        <p>Oui. Une réponse ministérielle publiée le 24 mars 2026 (question écrite n° 10097) confirme que tous les amortissements admis en déduction au titre de l'article 39 C pendant la période de location sont pris en compte, quelle que soit la date de mise en location. Seuls les amortissements effectivement déduits comptent : ceux reportés et jamais déduits ne sont pas repris.</p>
+      </details>
+      <details>
+        <summary>Quels amortissements ne sont pas réintégrés ?</summary>
+        <p>Quatre familles restent en dehors : le mobilier, qui n'est pas un élément de l'immeuble ; les amortissements de travaux de construction, reconstruction, agrandissement ou amélioration déjà retenus comme travaux au prix d'acquisition ; les amortissements reportés et non déduits faute de résultat locatif suffisant ; et le terrain, qui n'est jamais amortissable.</p>
+      </details>
+      <details>
+        <summary>Un bien en résidence services est-il concerné ?</summary>
+        <p>Non. Le III de l'article 150 VB exclut trois ensembles : les résidences destinées à l'accueil exclusif des étudiants, des moins de 30 ans en formation ou en alternance et des plus de 65 ans (articles L. 631-12 et L. 631-13 du CCH) ; les établissements et résidences avec services pour personnes âgées ou handicapées, y compris l'accueil familial salarié ; et les établissements de soins de longue durée. Un meublé de tourisme ou une résidence d'affaires ne bénéficie pas de cette exclusion.</p>
+      </details>
+      <details>
+        <summary>Et si j'étais au micro-BIC ?</summary>
+        <p>Le micro-BIC n'ouvre droit à aucun amortissement : il n'y a donc rien à réintégrer. Si vous avez alterné entre micro-BIC et régime réel, les amortissements déduits pendant les seules années au réel restent à reprendre.</p>
+      </details>
+      <details>
+        <summary>La réintégration peut-elle déclencher la surtaxe ?</summary>
+        <p>Oui, et c'est son effet le plus coûteux. La surtaxe de l'article 1609 nonies G s'applique dès que la plus-value imposable après abattement dépasse 50 000 €, avec des taux de 2 % à 6 % appliqués à la totalité de cette plus-value. Une plus-value qui passait sous le seuil peut le franchir du seul fait des amortissements repris.</p>
+      </details>
+      <details>
+        <summary>Vaut-il mieux vendre avant 22 ans ou attendre ?</summary>
+        <p>L'abattement pour durée de détention continue de s'appliquer à la plus-value augmentée : 6 % par an de la 6<sup>e</sup> à la 21<sup>e</sup> année, 4 % la 22<sup>e</sup>, exonération d'impôt sur le revenu à 22 ans et de prélèvements sociaux à 30 ans. Attendre réduit l'effet de la réintégration, mais chaque année de location ajoute aussi des amortissements au montant repris.</p>
+      </details>
+      <details>
+        <summary>Un loueur en meublé professionnel est-il logé à la même enseigne ?</summary>
+        <p>Non. Le LMP relève des plus-values professionnelles : le prix de revient est diminué des amortissements, mais le régime, les taux et les exonérations diffèrent, notamment en cas de départ à la retraite. Ce calculateur traite le LMNP et la location nue amortie sous le statut du bailleur privé.</p>
+      </details>
+      <details>
+        <summary>Le nouveau statut du bailleur privé est-il aussi concerné ?</summary>
+        <p>Oui depuis le 21 février 2026. L'article 47 de la loi de finances pour 2026 (loi n° 2026-103 du 19 février 2026) étend le III de l'article 150 VB aux amortissements déduits au titre des i et j du 1° du I de l'article 31 du CGI, c'est-à-dire aux logements nus amortis sous le statut du bailleur privé. Le mécanisme est identique : le prix d'acquisition est minoré des amortissements déduits.</p>
+      </details>
+      <details>
+        <summary>Ce calculateur remplace-t-il la déclaration 2048-IMM ?</summary>
+        <p>Non. Il donne une estimation fiable pour décider d'une vente et anticiper l'impôt. La déclaration réelle est établie sur le formulaire 2048-IMM à partir de votre tableau d'amortissement et de vos justificatifs ; un notaire ou un expert-comptable reste la référence pour l'acte.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card" style="padding:18px 20px">
+      <h3 style="font-size:16.5px;margin-bottom:8px">Sources et date de vérification</h3>
+      <p class="tiny" style="margin-bottom:8px">Toutes les références ont été consultées le 4 décembre 2026.</p>
+      <ul class="tiny" style="padding-left:18px;line-height:1.7">
+        <li>Code général des impôts, article 150 VB, version en vigueur depuis le 21 février 2026 (modifiée par la loi n° 2026-103 du 19 février 2026, article 47) : III, minoration du prix d'acquisition et six exceptions de résidences.</li>
+        <li>Loi n° 2025-127 du 14 février 2025 de finances pour 2025, article 84 : création du III de l'article 150 VB ; II, application aux cessions réalisées à compter du lendemain de la promulgation, soit le 15 février 2025.</li>
+        <li>Code général des impôts, articles 150 VB (II, 3° et 4° : frais 7,5 %, majoration travaux 15 %), 150 VC (abattement 6 % / 4 %) et 1609 nonies G (surtaxe, barème en vigueur depuis le 1<sup>er</sup> janvier 2024).</li>
+        <li>BOFiP, BOI-RFPI-PVI-20-20, § 50 à 70 (18 juillet 2023) : abattements pour durée de détention à l'IR et aux prélèvements sociaux ; BOI-RFPI-TPVIE-20, § 20 et 70 : assiette et barème de la surtaxe.</li>
+        <li>impots.gouv.fr, « Je vends un bien immobilier donné en location meublée, comment se calcule la plus-value ? » (modifiée le 10 juillet 2026) et foire aux questions LMNP de mars 2026 : réintégration des amortissements et exclusion des résidences services.</li>
+        <li>Réponse ministérielle à la question écrite n° 10097, publiée au Journal officiel du 24 mars 2026 : application à tous les amortissements déduits pendant la location, sans condition de date de mise en location.</li>
+        <li>Notice de la déclaration 2048-IMM-NOT-SD, ligne 25 : amortissements afférents au bien cédé admis en déduction, hors mobilier et hors dépenses déjà retenues au prix ; code général des impôts, article 39 C (plafonnement de l'amortissement au résultat des locations).</li>
+      </ul>
+      <p class="legal">Ce calculateur est une estimation patrimoniale et fiscale. Il ne remplace ni la déclaration 2048-IMM, ni le calcul du notaire, ni un conseil fiscal. Les montants dépendent de votre tableau d'amortissement réel, de la date exacte des actes et des justificatifs produits.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculateurs</h4>
+        <ul>
+          <li><a href="calculateur-auto-entrepreneur.html">Cotisations et revenu net</a></li>
+          <li><a href="calculateur-tjm-freelance.html">TJM freelance</a></li>
+          <li><a href="calculateur-plus-value-lmnp.html">Plus-value LMNP</a></li>
+          <li><a href="dpe-renovation-roi.html">DPE : louer ou rénover</a></li>
+          <li><a href="factur-x-checker.html">Vérificateur Factur-X</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Autres outils gratuits</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/pt-calc/">Portugal · IRS Jovem 2026</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/it-calc/">Italia · Forfettario 2027</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/nl-calc/">Nederland · Wet DBA 2027</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/">Deutschland · Kleinunternehmer</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/">España · autónomos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portail</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Tous les outils</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B calculators</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">EU CBAM · EUDR</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Chiffre Lab · calculateurs gratuits, sans inscription, calculés dans votre navigateur.</p>
+    <p class="legal">Estimations indicatives. Aucune donnée n'est envoyée à un serveur.</p>
+  </div>
+</footer>
+
+<script id="engine">
+/*LMNP-ENGINE-START*/
+var LMNP = (function () {
+  'use strict';
+
+  var TAUX_IR = 0.19;
+  var TAUX_PS = 0.172;
+  var FORFAIT_FRAIS = 0.075;
+  var FORFAIT_TRAVAUX = 0.15;
+  var SEUIL_SURTAXE = 50000;
+
+  /* Abattement pour durée de détention — CGI art. 150 VC (IR) */
+  function abattIR(annees) {
+    if (annees <= 5) return 0;
+    if (annees <= 21) return 0.06 * (annees - 5);
+    return 1;
+  }
+
+  /* Abattement pour durée de détention — prélèvements sociaux (BOI-RFPI-PVI-20-20 §70) */
+  function abattPS(annees) {
+    if (annees <= 5) return 0;
+    if (annees <= 21) return 0.0165 * (annees - 5);
+    var v22 = 0.0165 * 16 + 0.016;
+    if (annees === 22) return v22;
+    if (annees <= 30) return Math.min(1, v22 + 0.09 * (annees - 22));
+    return 1;
+  }
+
+  /* Surtaxe — CGI art. 1609 nonies G, barème en vigueur depuis le 1/1/2024 */
+  function surtaxe(pv) {
+    if (pv <= 50000) return 0;
+    if (pv <= 60000) return 0.02 * pv - (60000 - pv) / 20;
+    if (pv <= 100000) return 0.02 * pv;
+    if (pv <= 110000) return 0.03 * pv - (110000 - pv) / 10;
+    if (pv <= 150000) return 0.03 * pv;
+    if (pv <= 160000) return 0.04 * pv - (160000 - pv) * 0.15;
+    if (pv <= 200000) return 0.04 * pv;
+    if (pv <= 210000) return 0.05 * pv - (210000 - pv) * 0.20;
+    if (pv <= 250000) return 0.05 * pv;
+    if (pv <= 260000) return 0.06 * pv - (260000 - pv) * 0.25;
+    return 0.06 * pv;
+  }
+
+  function fraisAcquisition(o) {
+    if (o.fraisMode === 'reel') return o.fraisReel;
+    if (o.fraisMode === 'aucun') return 0;
+    return o.prix * FORFAIT_FRAIS;
+  }
+
+  function travaux(o, annees) {
+    if (o.travauxMode === 'reel') return o.travauxReel;
+    if (o.travauxMode === 'aucun') return 0;
+    return annees > 5 ? o.prix * FORFAIT_TRAVAUX : 0;
+  }
+
+  /* Un régime donné : plus-value brute, abattements, impôts */
+  function fiscalite(pvBrute, annees) {
+    var pv = Math.max(0, pvBrute);
+    var aIR = abattIR(annees);
+    var aPS = abattPS(annees);
+    var pvIR = pv * (1 - aIR);
+    var pvPS = pv * (1 - aPS);
+    var ir = pvIR * TAUX_IR;
+    var ps = pvPS * TAUX_PS;
+    var sur = surtaxe(pvIR);
+    var total = ir + ps + sur;
+    return {
+      pvBrute: pvBrute, pv: pv, abIR: aIR, abPS: aPS, pvIR: pvIR, pvPS: pvPS,
+      ir: ir, ps: ps, sur: sur, total: total,
+      tauxEffectif: pv > 0 ? total / pv : 0,
+      moinsValue: pvBrute < 0
+    };
+  }
+
+  function compute(o) {
+    var annees = Math.max(0, Math.round(o.anneeVente - o.anneeAchat));
+    var frais = fraisAcquisition(o);
+    var trav = travaux(o, annees);
+    var prixAcquisition = o.prix + frais + trav;
+
+    var applicable = o.statut === 'reel';
+    var amort = applicable ? Math.max(0, o.amortissements) : 0;
+    var prixRetenu = prixAcquisition - amort;
+
+    var pvSans = o.vente - o.fraisVente - prixAcquisition;
+    var pvAvec = o.vente - o.fraisVente - prixRetenu;
+
+    var sans = fiscalite(pvSans, annees);
+    var avec = fiscalite(pvAvec, annees);
+
+    var supplement = avec.total - sans.total;
+    var parDixMille = amort > 0 ? supplement / amort * 10000 : 0;
+
+    return {
+      annees: annees,
+      frais: frais, travaux: trav, prixAcquisition: prixAcquisition,
+      amort: amort, applicable: applicable, prixRetenu: prixRetenu,
+      pvSans: pvSans, pvAvec: pvAvec,
+      sans: sans, avec: avec,
+      supplement: supplement, parDixMille: parDixMille,
+      franchitSeuil: sans.pvIR <= SEUIL_SURTAXE && avec.pvIR > SEUIL_SURTAXE,
+      seuil: SEUIL_SURTAXE
+    };
+  }
+
+  /* Estimation des amortissements effectivement déduits (art. 39 C) */
+  function estimerAmort(o) {
+    var base = o.prix * (o.part / 100);
+    var dotation = o.duree > 0 ? base / o.duree : 0;
+    var plafond = Math.max(0, o.loyer - o.charges);
+    var retenu = Math.min(dotation, plafond);
+    return {
+      base: base, dotation: dotation, plafond: plafond, retenu: retenu,
+      theorique: dotation * o.annees, plafondCum: plafond * o.annees,
+      cumul: retenu * o.annees,
+      bride: dotation > plafond
+    };
+  }
+
+  return {
+    TAUX_IR: TAUX_IR, TAUX_PS: TAUX_PS, FORFAIT_FRAIS: FORFAIT_FRAIS, FORFAIT_TRAVAUX: FORFAIT_TRAVAUX,
+    abattIR: abattIR, abattPS: abattPS, surtaxe: surtaxe, fiscalite: fiscalite,
+    compute: compute, estimerAmort: estimerAmort
+  };
+})();
+/*LMNP-ENGINE-END*/
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var pctF = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 1 });
+  var num = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+
+  function read() {
+    return {
+      prix: parseFloat($('prix').value) || 0,
+      anneeAchat: parseInt($('anneeAchat').value, 10) || 2026,
+      fraisMode: $('fraisMode').value,
+      fraisReel: parseFloat($('fraisReel').value) || 0,
+      travauxMode: $('travauxMode').value,
+      travauxReel: parseFloat($('travauxReel').value) || 0,
+      vente: parseFloat($('vente').value) || 0,
+      fraisVente: parseFloat($('fraisVente').value) || 0,
+      anneeVente: parseInt($('anneeVente').value, 10) || 2026,
+      statut: $('statut').value,
+      amortissements: parseFloat($('amort').value) || 0
+    };
+  }
+
+  function renderStatut(o, r) {
+    var box = $('statut-box'), main = $('st-main'), sub = $('st-sub');
+    if (o.statut === 'reel') {
+      box.className = 'statut warn';
+      main.textContent = 'Réintégration applicable';
+      sub.textContent = 'Cession depuis le 15 février 2025, LMNP au régime réel, hors résidences services : le prix d\'acquisition est minoré des ' + eur.format(r.amort) + ' d\'amortissements déduits.';
+    } else if (o.statut === 'avant') {
+      box.className = 'statut ok';
+      main.textContent = 'Ancien régime — cession avant le 15 février 2025';
+      sub.textContent = 'Le III de l\'article 150 VB ne s\'applique pas : les amortissements ne sont pas repris. La colonne de droite reste une simulation pour comparaison.';
+    } else if (o.statut === 'exception') {
+      box.className = 'statut ok';
+      main.textContent = 'Exclusion de résidence services';
+      sub.textContent = 'Étudiants, seniors, personnes handicapées, soins de longue durée : la réintégration ne s\'applique pas. Vérifiez que le bien relève bien de l\'une des six situations de l\'article 150 VB, III.';
+    } else {
+      box.className = 'statut ok';
+      main.textContent = 'Micro-BIC — rien à réintégrer';
+      sub.textContent = 'Aucun amortissement n\'a été déduit sous ce régime : la plus-value se calcule sans minoration du prix d\'acquisition.';
+    }
+  }
+
+  function renderBars(r) {
+    var max = Math.max(r.sans.total, r.avec.total, 1);
+    $('b-old').style.width = (r.sans.total / max * 100).toFixed(1) + '%';
+    $('b-new').style.width = (r.avec.total / max * 100).toFixed(1) + '%';
+    $('b-old-lbl').textContent = eur.format(r.sans.total);
+    $('b-new-lbl').textContent = eur.format(r.avec.total);
+  }
+
+  function render() {
+    var o = read();
+    var r = LMNP.compute(o);
+
+    /* affichage conditionnel des champs */
+    $('fraisReelWrap').hidden = o.fraisMode !== 'reel';
+    $('travauxReelWrap').hidden = o.travauxMode !== 'reel';
+
+    /* bandeau résultat */
+    if (r.applicable) {
+      $('r-label').textContent = 'Supplément d\'impôt dû à la réintégration';
+      $('r-sup').textContent = eur.format(r.supplement);
+      $('r-sub').textContent = 'Impôt total de ' + eur.format(r.avec.total) + ' au lieu de ' + eur.format(r.sans.total);
+      $('r-pill').textContent = r.supplement > 0 ? 'Soit ' + pctF.format(r.avec.total > 0 ? r.supplement / r.avec.total : 0) + ' de l\'impôt dû' : 'Aucun effet fiscal à ce niveau';
+    } else {
+      $('r-label').textContent = 'Écart théorique avec l\'ancien régime';
+      $('r-sup').textContent = eur.format(r.supplement);
+      $('r-sub').textContent = 'Non applicable à votre situation : impôt dû de ' + eur.format(r.sans.total);
+      $('r-pill').textContent = 'Simulation pour comparaison';
+    }
+
+    $('k-pv').textContent = eur.format(r.avec.pv);
+    $('k-amort').textContent = eur.format(r.amort);
+    $('k-pvimpo').textContent = eur.format(r.avec.pvIR);
+    $('k-ir').textContent = eur.format(r.avec.ir);
+    $('k-ps').textContent = eur.format(r.avec.ps);
+    $('k-sur').textContent = eur.format(r.avec.sur);
+
+    /* callout */
+    var co = $('callout-text');
+    if (r.amort === 0 && r.applicable) {
+      co.innerHTML = '<b>Aucun amortissement réintégré :</b> l\'impôt est identique à l\'ancien régime. Si vous étiez au réel, reportez le montant cumulé de vos déductions, hors mobilier.';
+    } else if (r.supplement <= 0.5) {
+      co.innerHTML = '<b>La réintégration ne change rien ici :</b> soit la plus-value est déjà nulle, soit l\'exonération de 22 ans est acquise. Vérifiez la durée de détention et l\'année de cession.';
+    } else if (r.franchitSeuil) {
+      co.innerHTML = '<b>Effet de seuil :</b> la plus-value imposable passe de ' + eur.format(r.sans.pvIR) + ' à ' + eur.format(r.avec.pvIR) + ', au-delà des 50 000 € de la surtaxe. Elle ajoute ' + eur.format(r.avec.sur) + ' au total.';
+    } else {
+      co.innerHTML = '<b>Chaque 10 000 € d\'amortissements réintégrés coûtent ' + eur.format(r.parDixMille) + '</b> à ce niveau de détention, surtaxe comprise. L\'économie d\'impôt initiale, elle, dépendait de votre taux marginal : 47,2 % à 30 %, 58,2 % à 41 %, plus les prélèvements sociaux déjà inclus.';
+    }
+
+    /* tableau comparatif */
+    $('c-vente').textContent = eur.format(o.vente);
+    $('c-vente2').textContent = eur.format(o.vente);
+    $('c-vente-sub').textContent = 'acte de vente';
+    $('c-fv').textContent = '− ' + eur.format(o.fraisVente);
+    $('c-fv2').textContent = '− ' + eur.format(o.fraisVente);
+    $('c-pa').textContent = eur.format(r.prixAcquisition);
+    $('c-pa2').textContent = eur.format(r.prixAcquisition);
+    $('c-pa-sub').textContent = eur.format(o.prix) + ' + ' + eur.format(r.frais) + ' de frais + ' + eur.format(r.travaux) + ' de travaux';
+    $('c-amort').textContent = r.amort > 0 ? '− ' + eur.format(r.amort) : '—';
+    $('c-net').textContent = eur.format(r.prixAcquisition);
+    $('c-net2').textContent = eur.format(r.prixRetenu);
+    $('c-pvb').textContent = eur.format(r.pvSans);
+    $('c-pvb2').textContent = eur.format(r.pvAvec);
+    $('c-pvb-sub').textContent = r.pvAvec < 0 ? 'moins-value : pas d\'imposition' : 'prix de cession net − prix d\'acquisition retenu';
+    $('c-abir').textContent = '− ' + eur.format(r.sans.pv - r.sans.pvIR) + ' (' + pctF.format(r.sans.abIR) + ')';
+    $('c-abir2').textContent = '− ' + eur.format(r.avec.pv - r.avec.pvIR) + ' (' + pctF.format(r.avec.abIR) + ')';
+    $('c-abir-sub').textContent = r.annees + ' ans de détention : ' + pctF.format(r.avec.abIR) + ' d\'abattement';
+    $('c-pvir').textContent = eur.format(r.sans.pvIR);
+    $('c-pvir2').textContent = eur.format(r.avec.pvIR);
+    $('c-ir').textContent = eur.format(r.sans.ir);
+    $('c-ir2').textContent = eur.format(r.avec.ir);
+    $('c-abps').textContent = '− ' + eur.format(r.sans.pv - r.sans.pvPS) + ' (' + pctF.format(r.sans.abPS) + ')';
+    $('c-abps2').textContent = '− ' + eur.format(r.avec.pv - r.avec.pvPS) + ' (' + pctF.format(r.avec.abPS) + ')';
+    $('c-abps-sub').textContent = '1,65 % par an de 6 à 21 ans, 1,60 % la 22e, 9 % ensuite';
+    $('c-pvps').textContent = eur.format(r.sans.pvPS);
+    $('c-pvps2').textContent = eur.format(r.avec.pvPS);
+    $('c-ps').textContent = eur.format(r.sans.ps);
+    $('c-ps2').textContent = eur.format(r.avec.ps);
+    $('c-sur').textContent = eur.format(r.sans.sur);
+    $('c-sur2').textContent = eur.format(r.avec.sur);
+    $('c-sur-sub').textContent = r.avec.pvIR > 50000 ? 'applicable : ' + eur.format(r.avec.pvIR) + ' imposables' : 'non applicable : ' + eur.format(r.avec.pvIR) + ' imposables';
+    $('c-tot').textContent = eur.format(r.sans.total);
+    $('c-tot2').textContent = eur.format(r.avec.total);
+    $('c-tot-sub').textContent = 'différence : ' + eur.format(r.supplement);
+    $('c-te').textContent = pctF.format(r.sans.tauxEffectif);
+    $('c-te2').textContent = pctF.format(r.avec.tauxEffectif);
+    $('c-foot-left').textContent = 'Durée retenue : ' + r.annees + ' ans · ' + pctF.format(r.avec.abIR) + ' d\'abattement IR · ' + pctF.format(r.avec.abPS) + ' d\'abattement PS.';
+    $('c-foot-right').textContent = r.applicable ? 'Régime applicable : réintégration.' : 'Régime applicable : sans réintégration.';
+    $('foot-det').textContent = 'Durée retenue : ' + r.annees + ' ans';
+
+    renderStatut(o, r);
+    renderBars(r);
+
+    /* bandeau haut de page */
+    $('q-label').textContent = 'Bien de ' + eur.format(o.prix) + ', revendu ' + eur.format(o.vente) + ' après ' + r.annees + ' ans';
+    $('q-value').textContent = eur.format(r.supplement);
+    $('q-text').innerHTML = 'Sans réintégration, l\'impôt serait de <b>' + eur.format(r.sans.total) + '</b> ; avec les ' + eur.format(r.amort) + ' d\'amortissements repris, il monte à <b>' +
+      eur.format(r.avec.total) + '</b>, soit <b>' + pctF.format(r.avec.tauxEffectif) + '</b> de la plus-value brute. ' +
+      (r.applicable ? 'Le supplément représente ' + eur.format(r.parDixMille) + ' par tranche de 10 000 € amortis.' : 'La réintégration ne s\'applique pas à cette situation.');
+  }
+
+  /* module d'estimation */
+  function renderEstim() {
+    var e = LMNP.estimerAmort({
+      prix: parseFloat($('e-prix').value) || 0,
+      part: parseFloat($('e-part').value) || 0,
+      duree: parseFloat($('e-duree').value) || 30,
+      annees: parseFloat($('e-annees').value) || 0,
+      loyer: parseFloat($('e-loyer').value) || 0,
+      charges: parseFloat($('e-charges').value) || 0
+    });
+    $('e-base').textContent = eur.format(e.base);
+    $('e-dotation').textContent = eur.format(e.dotation);
+    $('e-plafond').textContent = eur.format(e.plafond);
+    $('e-retenu').textContent = eur.format(e.retenu);
+    $('e-cumul').textContent = eur.format(e.cumul);
+    $('e-cumul2').textContent = eur.format(e.cumul);
+    $('e-theorique').textContent = eur.format(e.theorique);
+    $('e-plafondcum').textContent = eur.format(e.plafondCum);
+    $('e-base-sub').textContent = eur.format(e.base) + ' = prix × part amortissable';
+    var t = $('e-text');
+    if (e.bride) {
+      t.innerHTML = '<b>Plafond du 39 C atteint :</b> la dotation de ' + eur.format(e.dotation) + ' dépasse le résultat locatif de ' + eur.format(e.plafond) + '. Seuls ' + eur.format(e.retenu) + ' par an sont déduits ; l\'excédent n\'est repris qu\'une fois absorbé par des loyers futurs.';
+    } else {
+      t.innerHTML = '<b>La dotation passe entièrement :</b> ' + eur.format(e.retenu) + ' par an pendant ' + num.format(e.annees) + ' ans, soit ' + eur.format(e.cumul) + '. Ce montant minore le prix d\'acquisition à la revente.';
+    }
+  }
+
+  ['prix', 'anneeAchat', 'fraisMode', 'fraisReel', 'travauxMode', 'travauxReel', 'vente', 'fraisVente', 'anneeVente', 'statut', 'amort'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  ['e-prix', 'e-part', 'e-duree', 'e-annees', 'e-loyer', 'e-charges'].forEach(function (id) {
+    $(id).addEventListener('input', renderEstim);
+    $(id).addEventListener('change', renderEstim);
+  });
+  document.querySelectorAll('.chip[data-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $(b.getAttribute('data-set')).value = b.getAttribute('data-val');
+      render();
+    });
+  });
+  $('e-use').addEventListener('click', function () {
+    $('amort').value = Math.round(LMNP.estimerAmort({
+      prix: parseFloat($('e-prix').value) || 0,
+      part: parseFloat($('e-part').value) || 0,
+      duree: parseFloat($('e-duree').value) || 30,
+      annees: parseFloat($('e-annees').value) || 0,
+      loyer: parseFloat($('e-loyer').value) || 0,
+      charges: parseFloat($('e-charges').value) || 0
+    }).cumul);
+    render();
+    document.getElementById('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('reset').addEventListener('click', function () {
+    $('prix').value = 200000; $('anneeAchat').value = 2013; $('fraisMode').value = 'forfait';
+    $('fraisReel').value = 15000; $('travauxMode').value = 'forfait'; $('travauxReel').value = 20000;
+    $('vente').value = 320000; $('fraisVente').value = 8000; $('anneeVente').value = 2026;
+    $('statut').value = 'reel'; $('amort').value = 69333;
+    $('e-prix').value = 200000; $('e-part').value = 80; $('e-duree').value = '30';
+    $('e-annees').value = 13; $('e-loyer').value = 10800; $('e-charges').value = 2400;
+    render(); renderEstim();
+  });
+
+  /* lien profond : ?prix=200000&vente=320000&amort=69333&anneeAchat=2013&anneeVente=2026 */
+  try {
+    var qs = new URLSearchParams(location.search);
+    ['prix', 'anneeAchat', 'fraisMode', 'fraisReel', 'travauxMode', 'travauxReel', 'vente', 'fraisVente', 'anneeVente', 'statut', 'amort'].forEach(function (k) {
+      if (qs.get(k) !== null && qs.get(k) !== '') $(k).value = qs.get(k);
+    });
+  } catch (e) {}
+
+  render();
+  renderEstim();
+})();
+</script>
+
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="fr" data-report-title="Plus-value LMNP — résultat" data-report-target=".result-card" data-cta-href="https://jwrkh0943-ctrl.github.io/fr-calc/calculateur-plus-value-lmnp.html#calc" data-cta-label="Refaire le calcul" data-cta-note="Plus-value LMNP et amortissements"></script>
+</body>
+</html>
