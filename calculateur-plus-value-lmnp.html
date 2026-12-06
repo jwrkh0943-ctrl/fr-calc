@@ -734,6 +734,7 @@ var LMNP = (function () {
     var retenu = Math.min(dotation, plafond);
     return {
       base: base, dotation: dotation, plafond: plafond, retenu: retenu,
+      annees: o.annees,
       theorique: dotation * o.annees, plafondCum: plafond * o.annees,
       cumul: retenu * o.annees,
       bride: dotation > plafond
