@@ -32,6 +32,13 @@
   .statut.err .st-main{color:#c8102e}
   .cmp-tbl td.diff{background:#fdf3e2}
   .cmp-tbl tr.total td.diff{background:#fbe8c9;font-weight:850}
+  @media(prefers-color-scheme:dark){
+    .statut.ok{background:#0f2b25;border-color:#1f4a3c}.statut.ok .st-main{color:#6fe3b5}
+    .statut.warn{background:#2c2114;border-color:#4a3a1a}.statut.warn .st-main{color:#f0b454}
+    .statut.err{background:#2c1518;border-color:#4a2228}.statut.err .st-main{color:#ff8a95}
+    .cmp-tbl td.diff{background:#2c2114}
+    .cmp-tbl tr.total td.diff{background:#3a2a16}
+  }
   .bars{margin:6px 0 2px}
   .bars .row{margin-bottom:12px}
   .bars .lbl{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--sub);font-weight:650;margin-bottom:4px}

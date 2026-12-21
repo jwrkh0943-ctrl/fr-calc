@@ -30,6 +30,13 @@
   .statut.warn .st-main{color:#a15c00}
   .statut.err{background:#fdecee;border-color:#f6ccd3}
   .statut.err .st-main{color:#c8102e}
+  @media(prefers-color-scheme:dark){
+    .statut.ok{background:#0f2b25;border-color:#1f4a3c}.statut.ok .st-main{color:#6fe3b5}
+    .statut.warn{background:#2c2114;border-color:#4a3a1a}.statut.warn .st-main{color:#f0b454}
+    .statut.err{background:#2c1518;border-color:#4a2228}.statut.err .st-main{color:#ff8a95}
+    .cmp-tbl td.diff{background:#2c2114}
+    .cmp-tbl tr.total td.diff{background:#3a2a16}
+  }
   .tline{list-style:none;margin:0;padding:0}
   .tline li{position:relative;padding:0 0 16px 26px;border-left:2px solid var(--line);margin-left:6px}
   .tline li:last-child{border-left-color:transparent;padding-bottom:0}

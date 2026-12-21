@@ -17,13 +17,21 @@ html[data-site="fr"]{
   --brand:#1c3f94;--brand-dark:#132c69;--brand-soft:#eaeefb;--accent:#c1121f;--accent-soft:#fdecee;
 }
 @media (prefers-color-scheme: dark){
-  html{--bg:#0b111a;--bg-soft:#111a26;--card:#131c29;--card-2:#16222f;
+  html:root{--bg:#0b111a;--bg-soft:#111a26;--card:#131c29;--card-2:#16222f;
     --ink:#eef3f9;--ink-2:#c9d4e1;--sub:#94a3b5;--line:#22303f;--line-strong:#31445a;
     --brand:#7fb0dd;--brand-dark:#5b95c9;--brand-soft:#152436;
     --accent:#ff9a62;--accent-soft:#2c1b12;
     --good:#4fd6ad;--good-soft:#0f2b25;--warn:#ff9a62;--warn-soft:#2c1b12;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -22px #000;
     --shadow-lg:0 2px 8px rgba(0,0,0,.5),0 34px 70px -40px #000;}
+  /* 다크 팔레트의 밝은 --brand를 배경으로 쓰는 버튼·배지는 글자를 어둡게(대비 확보) */
+  .chip.chip.is-on,.chip.chip.is-on:hover{color:#08111c}
+  .brand-mark.brand-mark{color:#08111c}
+  .tabs.tabs button[aria-selected="true"]{color:#08111c}
+  .seg2.seg2 button[aria-pressed="true"]{color:#08111c}
+  body .rs-btn.rs-copy{color:#08111c}
+  body .rs-bar .rs-bar-cta,body .rs-bar .rs-bar-cta:hover{color:#08111c}
+  body .lang-switch a[aria-current="true"],body .lang-switch a[aria-current="true"]:hover{color:#08111c}
   html[data-site="fr"]{--brand:#93a9ee;--brand-dark:#6f8bd9;--brand-soft:#1a2140;--accent:#ff8f98;--accent-soft:#33151a;}
   .btn-primary{color:#08111c !important}
 }
